@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -13,6 +14,9 @@ public class PlayerController : MonoBehaviour
     private PlayerInput _input;
     private CharacterController _controller;
     private Animator _animator;
+
+    private readonly string LAYOUT_KEYBOARD = "Keyboard&Mouse";
+    private readonly string LAYOUT_CONTROLLER = "Gamepad";
 
     // private Vector2 rotation;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -49,18 +53,18 @@ public class PlayerController : MonoBehaviour
     public void OnMove(InputAction.CallbackContext ctx)
     {
         var movement = ctx.ReadValue<Vector2>();
-        if (movement.x > 0)
-        {
-            _animator.SetTrigger("ForwardPressed");
-            _animator.ResetTrigger("BackwardPressed");
-        } else if (movement.x < 0)
-        {
-            _animator.SetTrigger("BackwardPressed");
-            _animator.ResetTrigger("ForwardPressed");
-        }
-
         _horizontalInput = movement.x;
         _verticalInput = movement.y;
+        
+        Debug.Log("Movement is " + movement);
+        
+        if (_verticalInput > 0)
+        {
+            _animator.SetTrigger("ForwardPressed");
+        } else if (_verticalInput < 0)
+        {
+            _animator.SetTrigger("BackwardPressed");
+        }
     }
 
     public void OnControlChanged(PlayerInput input)
@@ -69,35 +73,42 @@ public class PlayerController : MonoBehaviour
         this._input = input;
     }
     
-    public void ReadMouseInput(InputAction.CallbackContext context)
-    {
-        Vector2 mousePosition = context.ReadValue<Vector2>();
-        Vector2 objectPosition = (Vector2) _input.camera.WorldToScreenPoint(transform.position);
-        Vector2 direction = (mousePosition - objectPosition).normalized;
-
-        RotateAim(direction);
-    }
+    // public void ReadMouseInput(InputAction.CallbackContext context)
+    // {
+    //     Vector2 mousePosition = context.ReadValue<Vector2>();
+    //     Vector2 objectPosition = (Vector2) _input.camera.WorldToScreenPoint(transform.position);
+    //     Vector2 direction = (mousePosition - objectPosition).normalized;
+    //
+    //     RotateAim(direction);
+    // }
 
     public void ReadStick(InputAction.CallbackContext context)
     {
         Vector2 stickDirection = context.ReadValue<Vector2>().normalized;
 
-        RotateAim(stickDirection);
+        RotateAim(stickDirection, _input.currentControlScheme);
     }
 
-    public void RotateAim(Vector2 direction)
+    public void RotateAim(Vector2 direction, string layout)
     {
         // Debug.Log("Direction is: " + direction);
         // X is the value that determines Left and right (+1 = Left, -1 = Right)
         _rotation = new Vector3();
         // _controller.transform.Rotate(new Vector3(0f, direction.x,0f));
+        var upDownRotation = -direction.y;
+        var leftRightRotation = direction.x;
         // Only apply y value to camera since the player will otherwise fall over
+        Debug.Log("Controller is: " + layout);
+        if (layout == LAYOUT_CONTROLLER)
+        {
+            _rotation = new Vector3(upDownRotation, leftRightRotation, 0f);
+        } else if (layout == LAYOUT_KEYBOARD)
+        {
+            _rotation = new Vector3(upDownRotation*mouseSensitivity, leftRightRotation*mouseSensitivity, 0f);
+        }
         
         //Player should not be allowed to rotate their camera 360 degrees up and down
         // Debug.Log("Rotation is: " + _input.camera.transform.rotation.eulerAngles);
-        var upDownRotation = -direction.y;
-        var leftRightRotation = direction.x;
-        _rotation = new Vector3(upDownRotation, leftRightRotation, 0f);
     }
     
 }
