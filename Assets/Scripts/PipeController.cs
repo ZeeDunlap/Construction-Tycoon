@@ -15,7 +15,7 @@ public class PipeController : MonoBehaviour
     private Camera camera;
     private Canvas canvas;
 
-    // attributes that are used to check if a path from start to end has been craeted
+    // attributes that are used to check if a path from start to end has been created
     public bool start;
     public bool end;
     public int[] coordinates = new int[2];
@@ -28,16 +28,16 @@ public class PipeController : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        boardManager = GameObject.Find("Plumbing Board").GetComponent<BoardManager>();
+        camera = GameObject.FindWithTag("MinigameCamera").GetComponent<Camera>();
+
         // scale the size of the pipes based on the size of the UI
         canvas = GetComponentInParent<Canvas>();
         float scale = 1 / canvas.transform.localScale.x;
         transform.localScale = new Vector3(scale, scale, scale);
 
-        boardManager = GameObject.Find("Plumbing Board").GetComponent<BoardManager>();
-        camera = GameObject.FindWithTag("MinigameCamera").GetComponent<Camera>();
-
         // set the outlets of the pipes based on how many they have
-        // the outlets determine if two pipes are connected two each other instead of just beside each other
+        // the outlets determine if two pipes are connected to each other instead of just beside each other
         if (name.Equals("Pipe Straight(Clone)"))
         {
             outlets[UP] = true;
