@@ -31,6 +31,8 @@ public class PlayerController : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        if (Time.timeScale == 0f)
+            return;
         var turning = _horizontalInput * speed * gameObject.transform.right;
         var forward = _verticalInput * speed * gameObject.transform.forward;
         _controller.Move(new Vector3(turning.x + forward.x , _controller.isGrounded ? 0.0f : -32.0f, 
