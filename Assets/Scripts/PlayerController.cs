@@ -1,11 +1,13 @@
 using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.UI;
 
 public class PlayerController : MonoBehaviour
 {
-
+    
     public int speed = 130;
+    public GameObject interactionTip;
     public float mouseSensitivity = 0.55f;
     private float _horizontalInput, _verticalInput;
 
@@ -14,7 +16,7 @@ public class PlayerController : MonoBehaviour
     private PlayerInput _input;
     private CharacterController _controller;
     private Animator _animator;
-
+    
     private readonly string LAYOUT_KEYBOARD = "Keyboard&Mouse";
     private readonly string LAYOUT_CONTROLLER = "Gamepad";
 
@@ -25,6 +27,7 @@ public class PlayerController : MonoBehaviour
         _controller = gameObject.GetComponent<CharacterController>();
         _animator = gameObject.GetComponentInChildren<Animator>();
         _input = gameObject.GetComponent<PlayerInput>();
+        _input.camera.enabled = true;
         Cursor.lockState = CursorLockMode.Locked;
     }
 
@@ -33,23 +36,24 @@ public class PlayerController : MonoBehaviour
     {
         if (Time.timeScale == 0f)
             return;
-        var turning = _horizontalInput * speed * gameObject.transform.right;
-        var forward = _verticalInput * speed * gameObject.transform.forward;
-        _controller.Move(new Vector3(turning.x + forward.x , _controller.isGrounded ? 0.0f : -32.0f, 
-                         forward.z + turning.z) * Time.deltaTime);
-        // transform.rotation = _input.camera.transform.rotation;
+        // transform.rotation = _input.camera.transform.rotation
+        if(!GameManager.instance.IsPlayerControllable()) return;
         _animator.SetBool("IsGrounded", _controller.isGrounded);
         var lookRotation = _rotation + _input.camera.transform.rotation.eulerAngles;
         // lookRotation.x = Mathf.Clamp(lookRotation.x, -90f, 90f);
-        _input.camera.transform.Rotate(new Vector3(_rotation.x, 0f, 0f));
-        gameObject.transform.Rotate(new Vector3(0, _rotation.y, 0));
         // _input.camera.transform.Rotate(_rotation);
-        Ray ray = _input.camera.ScreenPointToRay(_input.camera.rect.center);
-        RaycastHit hit;
-        if(Physics.Raycast(ray,out hit, 50.0f) && hit.collider.gameObject == gameObject)
-        {
-            Debug.Log("Looking at Pipe!!!");
-        }
+        ExecuteMovements();
+    }
+
+    private void ExecuteMovements()
+    {
+        var turning = _horizontalInput * speed * gameObject.transform.right;
+        var forward = _verticalInput * speed * gameObject.transform.forward;
+        _controller.Move(new Vector3(turning.x + forward.x , _controller.isGrounded ? 0.0f : -32.0f, 
+            forward.z + turning.z) * Time.deltaTime);
+        
+        _input.camera.transform.Rotate(new Vector3(_rotation.x, 0f, 0f));
+        gameObject.transform.Rotate(new Vector3(0, _rotation.y , 0));
     }
 
     public void OnMove(InputAction.CallbackContext ctx)
@@ -57,8 +61,6 @@ public class PlayerController : MonoBehaviour
         var movement = ctx.ReadValue<Vector2>();
         _horizontalInput = movement.x;
         _verticalInput = movement.y;
-        
-        Debug.Log("Movement is " + movement);
         
         if (_verticalInput > 0)
         {
@@ -100,7 +102,7 @@ public class PlayerController : MonoBehaviour
         var upDownRotation = -direction.y;
         var leftRightRotation = direction.x;
         // Only apply y value to camera since the player will otherwise fall over
-        Debug.Log("Controller is: " + layout);
+        // Debug.Log("Controller is: " + layout);
         if (layout == LAYOUT_CONTROLLER)
         {
             _rotation = new Vector3(upDownRotation, leftRightRotation, 0f);
