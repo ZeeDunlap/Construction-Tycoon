@@ -1,6 +1,6 @@
-using System.Reflection.Metadata.Ecma335;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.Serialization;
 
 public class PipeController : MonoBehaviour
 {
@@ -11,16 +11,16 @@ public class PipeController : MonoBehaviour
 
     // an array that holds which direction water can flow through
     private bool[] outlets = new bool[4];
-
-    private Camera camera;
+    
     private Canvas canvas;
+    private Camera _camera;
 
     // attributes that are used to check if a path from start to end has been created
     public bool start;
     public bool end;
     public int[] coordinates = new int[2];
     public bool isTraversed = false;
-
+    
     public PipeController parent;
     public PipeController startNode;
     public BoardManager boardManager;
@@ -28,13 +28,11 @@ public class PipeController : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        boardManager = GameObject.Find("Plumbing Board").GetComponent<BoardManager>();
-        camera = GameObject.FindWithTag("MinigameCamera").GetComponent<Camera>();
-
+        boardManager = gameObject.GetComponentInParent<BoardManager>();
+        _camera = GameObject.FindWithTag("MinigameCamera").GetComponent<Camera>();
         // scale the size of the pipes based on the size of the UI
-        canvas = GetComponentInParent<Canvas>();
-        float scale = 1 / canvas.transform.localScale.x;
-        transform.localScale = new Vector3(scale, scale, scale);
+        // canvas = GetComponentInParent<Canvas>();
+        // float scale = 1 / canvas.transform.localScale.x;
 
         // set the outlets of the pipes based on how many they have
         // the outlets determine if two pipes are connected to each other instead of just beside each other
@@ -81,12 +79,15 @@ public class PipeController : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        if (!GameManager.instance.IsInPipeGame()) return;
         if (Mouse.current.leftButton.wasPressedThisFrame)
         {
-            Ray ray = camera.ScreenPointToRay(Mouse.current.position.ReadValue());
-            Debug.DrawRay(ray.origin, ray.direction * 100f, Color.red, 2f);
-            if (Physics.Raycast(ray, out RaycastHit hit))
+            Ray ray = _camera.ScreenPointToRay(Mouse.current.position.ReadValue());
+            Debug.DrawRay(ray.origin, ray.direction * 100f, Color.red, 2f, false);
+            if (Physics.Raycast(ray, out RaycastHit hit, 50.0f))
             {
+                Debug.Log($"Hit: {hit.transform.name}");
+                Debug.DrawLine(ray.origin, hit.point, Color.green, 2f);
                 // If ray hit this target, rotate it
                 if (hit.transform == transform)
                 {
@@ -103,6 +104,7 @@ public class PipeController : MonoBehaviour
 
     private void RotatePipe()
     {
+        Debug.Log("Rotating Pipe");
         transform.Rotate(Vector3.back, 90f);
         // change the directions that water can flow to match the rotation
         bool tmp = outlets[0];
@@ -116,8 +118,14 @@ public class PipeController : MonoBehaviour
     {
         this.outlets = outlets;
     }
-    public bool[] GetOutlets()
+    public bool GetOutlet(int direction)
     {
-        return outlets;
+        return outlets[direction];
+    }
+
+    public void SetScale(float scale)
+    {
+        // Debug.Log(string.Format("In Pipe changing scale: {0:F}", scale));
+        transform.localScale = new Vector3(scale, scale, scale);
     }
 }
