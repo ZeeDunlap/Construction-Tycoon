@@ -104,7 +104,7 @@ public class PipeController : MonoBehaviour
 
     private void RotatePipe()
     {
-        Debug.Log("Rotating Pipe");
+        // Debug.Log("Rotating Pipe");
         transform.Rotate(Vector3.back, 90f);
         // change the directions that water can flow to match the rotation
         bool tmp = outlets[0];
