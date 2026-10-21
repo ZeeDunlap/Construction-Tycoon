@@ -1,0 +1,6 @@
+﻿{
+  "id": "01_BuildFoundation",
+  "QuestTitle": "Build a Foundation",
+  "QuestDescription": "Construct the found for your new warehouse",
+  "NextQuest": "02_ViewComputer"
+}
