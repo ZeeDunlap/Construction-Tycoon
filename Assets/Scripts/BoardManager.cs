@@ -17,6 +17,7 @@ public class BoardManager : MonoBehaviour
     public GameObject completeButton;
     public List<GameObject> pipes;
     public GameObject center;
+    public bool test;
     public int offset = 5;
     public float spacing = 2f;
 
@@ -162,6 +163,7 @@ public class BoardManager : MonoBehaviour
             Quaternion.Euler(0, 0, 90), GetComponent<Transform>());
         PipeController startPipeController = startPipe.GetComponent<PipeController>();
         startPipeController.start = true;
+        startPipeController.setTest(test);
         startPipeController.SetScale(cellSize);
         startPipeController.coordinates[0] = randRow;
         startPipeController.coordinates[1] = -1;
@@ -170,10 +172,11 @@ public class BoardManager : MonoBehaviour
         // put the end at a random location on the right
         randRow = Random.Range(0, boardSize);
         endPipe = Instantiate(pipes[pipes.Count - 1],
-            new Vector3((boardSize + 1) / 2f * spacing, (randRow - boardSize / 2f) * spacing, offset) + center.transform.position,
+            new Vector3((boardSize) / 2f * spacing, (randRow - boardSize / 2f) * spacing, offset) + center.transform.position,
             Quaternion.Euler(0, 0, -90), GetComponent<Transform>());
         PipeController endPipeController = endPipe.GetComponent<PipeController>();
         endPipeController.end = true;
+        endPipeController.setTest(test);
         endPipeController.SetScale(cellSize);
         endPipeController.coordinates[0] = randRow;
         endPipeController.coordinates[1] = boardSize;
@@ -190,6 +193,7 @@ public class BoardManager : MonoBehaviour
                     coordinates + center.transform.position,
                     Quaternion.identity, GetComponent<Transform>());
                 PipeController pipeController = pipe.GetComponent<PipeController>();
+                pipeController.setTest(test);
                 pipeController.SetScale(cellSize);
                 pipeController.startNode = startPipe.GetComponent<PipeController>();
                 pipeController.coordinates[0] = row;

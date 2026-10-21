@@ -14,6 +14,7 @@ public class PipeController : MonoBehaviour
     
     private Canvas canvas;
     private Camera _camera;
+    private bool test;
 
     // attributes that are used to check if a path from start to end has been created
     public bool start;
@@ -79,7 +80,7 @@ public class PipeController : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (!GameManager.instance.IsInPipeGame()) return;
+        if (!test && !GameManager.instance.IsInPipeGame()) return;
         if (Mouse.current.leftButton.wasPressedThisFrame)
         {
             Ray ray = _camera.ScreenPointToRay(Mouse.current.position.ReadValue());
@@ -127,5 +128,10 @@ public class PipeController : MonoBehaviour
     {
         // Debug.Log(string.Format("In Pipe changing scale: {0:F}", scale));
         transform.localScale = new Vector3(scale, scale, scale);
+    }
+
+    public void setTest(bool test)
+    {
+        this.test = test;
     }
 }
