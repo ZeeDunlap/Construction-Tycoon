@@ -1,3 +1,5 @@
+using GLTF.Schema;
+using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.Serialization;
@@ -17,14 +19,11 @@ public class PipeController : MonoBehaviour
     private bool test;
 
     // attributes that are used to check if a path from start to end has been created
-    public bool start;
-    public bool end;
     public int[] coordinates = new int[2];
     public bool isTraversed = false;
     
     public PipeController parent;
-    public PipeController startNode;
-    public BoardManager boardManager;
+    private BoardManager boardManager;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -94,7 +93,7 @@ public class PipeController : MonoBehaviour
                 {
                     RotatePipe();
                     // check if a path has been completed
-                    if (boardManager.TraverseTree(startNode))
+                    if (boardManager.TraverseTree())
                     {
                         Debug.Log("Path Complete");
                     }
@@ -113,6 +112,19 @@ public class PipeController : MonoBehaviour
         outlets[3] = outlets[2];
         outlets[2] = outlets[1];
         outlets[1] = tmp;
+    }
+
+    // change the color of the pipe to signify that water is flowing through
+    public static IEnumerator ChangeColor(PipeController pipe)
+    {
+        yield return new WaitForSeconds(0.5f);
+        foreach(Transform child in pipe.transform)
+        child.GetComponent<Renderer>().material.color = Color.darkTurquoise;
+        // recursively call this function until the path from end to beginning is colored
+        if (pipe.parent != null)
+        {
+            pipe.StartCoroutine(ChangeColor(pipe.parent));
+        }
     }
 
     public void setOutlets(bool[] outlets)
