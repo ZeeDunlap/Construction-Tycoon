@@ -17,12 +17,13 @@ public class PipeController : MonoBehaviour
     private Canvas canvas;
     private Camera _camera;
     private bool test;
+    private bool gameOver = false;
 
     // attributes that are used to check if a path from start to end has been created
     public int[] coordinates = new int[2];
     public bool isTraversed = false;
     
-    public PipeController parent;
+    private PipeController parent;
     private BoardManager boardManager;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -80,7 +81,7 @@ public class PipeController : MonoBehaviour
     void Update()
     {
         if (!test && !GameManager.instance.IsInPipeGame()) return;
-        if (Mouse.current.leftButton.wasPressedThisFrame)
+        if (Mouse.current.leftButton.wasPressedThisFrame && !gameOver)
         {
             Ray ray = _camera.ScreenPointToRay(Mouse.current.position.ReadValue());
             Debug.DrawRay(ray.origin, ray.direction * 100f, Color.red, 2f, false);
@@ -142,8 +143,16 @@ public class PipeController : MonoBehaviour
         transform.localScale = new Vector3(scale, scale, scale);
     }
 
+    public void GameOver()
+    {
+        this.gameOver = true;
+    }
     public void setTest(bool test)
     {
         this.test = test;
+    }
+    public void SetParent(PipeController parent)
+    {
+        this.parent = parent;
     }
 }
