@@ -120,7 +120,9 @@ public class PipeController : MonoBehaviour
     {
         yield return new WaitForSeconds(0.5f);
         foreach(Transform child in pipe.transform)
-        child.GetComponent<Renderer>().material.color = Color.darkTurquoise;
+        {
+            child.GetComponent<Renderer>().material.color = Color.darkTurquoise;
+        }
         // recursively call this function until the path from end to beginning is colored
         if (pipe.parent != null)
         {
