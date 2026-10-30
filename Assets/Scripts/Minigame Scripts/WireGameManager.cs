@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Collections.Generic;
 using UnityEditor.Experimental.GraphView;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -17,22 +18,45 @@ public class WireGameManager : MonoBehaviour
 
     private static int boardSize = 5;
     private float cellSize = 0.13f;
+    private string[] colors = { "gold", "silver", "green" };
+    private Vector3[] coordinates = new Vector3[boardSize * boardSize];
     private GameObject[,] board = new GameObject[boardSize, boardSize];
     private ScrewController[] screws = new ScrewController[6];
 
 
     void OnEnable()
     {
-        string[] colors = { "gold", "silver", "green" };
-        int index = 0;
-        foreach ( string color in colors)
+        // fill the coordinates array with all possible coordinates
+        int index = 0; 
+        for (int row = 0; row < boardSize; row++)
         {
-            ScrewController screw1 = Instantiate(screw, RandomCoordinates(), screw.transform.rotation, GetComponent<Transform>()).GetComponent<ScrewController>();
+            for (int col = 0; col < boardSize; col++)
+            {
+                coordinates[index++] = new Vector3((row - boardSize/2) * spacing, (col - boardSize/2) * spacing, offset) + transform.position;
+            }
+        }
+        Shuffle<Vector3>(coordinates);
+
+        StartGame();
+    }
+
+    // Update is called once per frame
+    void Update()
+    {
+        
+    }
+
+    private void StartGame()
+    {
+        int index = 0;
+        foreach (string color in colors)
+        {
+            ScrewController screw1 = Instantiate(screw, coordinates[index], screw.transform.rotation, GetComponent<Transform>()).GetComponent<ScrewController>();
             screw1.SetColor(color);
             screw1.transform.localScale = new Vector3(cellSize, cellSize, cellSize);
             screws[index++] = screw1;
 
-            ScrewController screw2 = Instantiate(screw, RandomCoordinates(), screw.transform.rotation, GetComponent<Transform>()).GetComponent<ScrewController>();
+            ScrewController screw2 = Instantiate(screw, coordinates[index], screw.transform.rotation, GetComponent<Transform>()).GetComponent<ScrewController>();
             screw2.SetColor(color);
             screw2.transform.localScale = new Vector3(cellSize, cellSize, cellSize);
             screw2.Rotate();
@@ -42,7 +66,7 @@ public class WireGameManager : MonoBehaviour
             screw2.SetPartner(screw1);
         }
 
-        foreach ( ScrewController screw in screws)
+        foreach (ScrewController screw in screws)
         {
             foreach (Transform child in screw.transform)
             {
@@ -61,23 +85,18 @@ public class WireGameManager : MonoBehaviour
             }
         }
 
-        StartGame();
     }
 
-    // Update is called once per frame
-    void Update()
+    public void Shuffle<T>(IList<T> list)
     {
-        
-    }
-
-    private void StartGame()
-    {
-
-    }
-    private Vector3 RandomCoordinates()
-    {
-        float x = (Random.Range(0, boardSize) - boardSize / 2f) * spacing;
-        float y = (Random.Range(0, boardSize) - boardSize / 2f) * spacing;
-        return new Vector3(x, y, offset) + transform.position;
+        int n = list.Count;
+        while (n > 1)
+        {
+            n--;
+            int k = Random.Range(0, n);
+            T value = list[k];
+            list[k] = list[n];
+            list[n] = value;
+        }
     }
 }

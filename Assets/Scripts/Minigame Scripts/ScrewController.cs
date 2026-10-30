@@ -9,7 +9,6 @@ public class ScrewController : MonoBehaviour
     private bool test = true;
     private bool up = true;
     private bool gameOver = false;
-    private Vector3 currentVelocity = new Vector3(0,0,2);
     private ScrewController partner;
     private Camera _camera;
 
