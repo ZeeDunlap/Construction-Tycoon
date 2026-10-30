@@ -24,12 +24,12 @@ public class PipeController : MonoBehaviour
     public bool isTraversed = false;
     
     private PipeController parent;
-    private BoardManager boardManager;
+    private PlumbingGameManager plumbingGameManager;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        boardManager = gameObject.GetComponentInParent<BoardManager>();
+        plumbingGameManager = gameObject.GetComponentInParent<PlumbingGameManager>();
         _camera = GameObject.FindWithTag("MinigameCamera").GetComponent<Camera>();
         // scale the size of the pipes based on the size of the UI
         // canvas = GetComponentInParent<Canvas>();
@@ -94,7 +94,7 @@ public class PipeController : MonoBehaviour
                 {
                     RotatePipe();
                     // check if a path has been completed
-                    if (boardManager.TraverseTree())
+                    if (plumbingGameManager.TraverseTree())
                     {
                         Debug.Log("Path Complete");
                     }

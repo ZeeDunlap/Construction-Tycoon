@@ -1,4 +1,6 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
+using static UnityEngine.GraphicsBuffer;
 
 public class ScrewController : MonoBehaviour
 {
@@ -6,21 +8,49 @@ public class ScrewController : MonoBehaviour
     private string color;
     private bool test = true;
     private bool up = true;
-    private ScrewController partner;   
+    private bool gameOver = false;
+    private Vector3 currentVelocity = new Vector3(0,0,2);
+    private ScrewController partner;
+    private Camera _camera;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        
+        _camera = GameObject.FindWithTag("MinigameCamera").GetComponent<Camera>();
+
     }
 
     // Update is called once per frame
     void Update()
     {
         if (!test && !GameManager.instance.IsInPipeGame()) return;
-        
+        if (Mouse.current.leftButton.wasPressedThisFrame && !gameOver)
+        {
+            Ray ray = _camera.ScreenPointToRay(Mouse.current.position.ReadValue());
+            Debug.DrawRay(ray.origin, ray.direction * 100f, Color.red, 2f, false);
+            if (Physics.Raycast(ray, out RaycastHit hit, 50.0f))
+            {
+                
+                Debug.DrawLine(ray.origin, hit.point, Color.green, 2f);
+                Debug.Log($"Hit: {hit.transform.name}");
+                // If ray hit this target, toggle the screw pair
+                if (hit.transform == transform)
+                {
+                    Toggle();
+                }
+            }
+        }
+
     }
 
+    // toggle this screw pair
+    public void Toggle()
+    {
+        Rotate();
+        partner.Rotate();
+    }
+
+    // raise/lower and rotate this screw
     public void Rotate()
     {
         if (up)
@@ -35,8 +65,6 @@ public class ScrewController : MonoBehaviour
             transform.Translate(new Vector3(0, 0, -0.5f));
             up = true;
         }
-        //partner.Rotate();
-
     }
 
     public int[] GetCoordinates()

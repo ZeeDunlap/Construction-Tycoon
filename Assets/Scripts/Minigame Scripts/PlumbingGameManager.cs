@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using Random = UnityEngine.Random;
 
-public class BoardManager : MonoBehaviour
+public class PlumbingGameManager : MonoBehaviour
 {
     private const int UP = 0, RIGHT = 1, DOWN = 2, LEFT = 3;
     
