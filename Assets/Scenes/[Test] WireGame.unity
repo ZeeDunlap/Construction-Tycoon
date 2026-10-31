@@ -187,7 +187,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3207512bd778a724e811a6d0236540a6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WireGameManager
-  test: 0
+  test: 1
   offset: 0
   spacing: 0.25
   screw: {fileID: 8350016983728081489, guid: a7d359c530566e74fa80bb13f6d54bfb, type: 3}
@@ -848,7 +848,7 @@ GameObject:
   - component: {fileID: 1501168288}
   - component: {fileID: 1501168287}
   m_Layer: 0
-  m_Name: Complet Button
+  m_Name: Complete Button
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

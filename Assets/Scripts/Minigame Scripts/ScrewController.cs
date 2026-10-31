@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.Device;
 using UnityEngine.InputSystem;
 using static UnityEngine.GraphicsBuffer;
 
@@ -82,6 +83,22 @@ public class ScrewController : MonoBehaviour
     public void SetColor(string color)
     {
         this.color = color;
+        // change the colors of the screws
+        foreach (Transform child in transform)
+        {
+            if (color == "gold")
+            {
+                child.GetComponent<Renderer>().material.color = Color.gold;
+            }
+            else if (color == "silver")
+            {
+                child.GetComponent<Renderer>().material.color = Color.silver;
+            }
+            else if (color == "green")
+            {
+                child.GetComponent<Renderer>().material.color = Color.darkOliveGreen;
+            }
+        }
     }
     public void SetPartner(ScrewController partner)
     {
