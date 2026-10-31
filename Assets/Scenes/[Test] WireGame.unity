@@ -188,8 +188,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WireGameManager
   test: 1
-  offset: 0
-  spacing: 0.25
   screw: {fileID: 8350016983728081489, guid: a7d359c530566e74fa80bb13f6d54bfb, type: 3}
   wire: {fileID: 3501228831033835121, guid: ecd7ede0c41dd774cabfc3ee60d63742, type: 3}
   completeButton: {fileID: 1501168286}

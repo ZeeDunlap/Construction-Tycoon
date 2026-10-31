@@ -1,7 +1,9 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEditor.Experimental.GraphView;
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.UIElements;
 using UnityGLTF.Interactivity.VisualScripting.Export;
 using static UnityEngine.Audio.ProcessorInstance;
@@ -10,14 +12,15 @@ using static UnityEngine.Rendering.DebugUI.Table;
 public class WireGameManager : MonoBehaviour
 {
     public bool test;
-    public int offset = 5;
-    public float spacing = .25f;
     public GameObject screw;
     public GameObject wire;
     public GameObject completeButton;
 
+    private bool gameOver = false;
+    private int offset = 0;
+    private float spacing;
     private static int boardSize = 5;
-    private float cellSize = 0.13f;
+    private float cellSize;
     private string[] screwColors = { "gold", "silver", "green" };
     private string[] wireColors = { "black", "white", "copper" };
     private Vector3[] screwCoordinates = new Vector3[boardSize * boardSize];
@@ -27,16 +30,29 @@ public class WireGameManager : MonoBehaviour
     private WireController[] wires = new WireController[3];
     private BoxCollider box;
     private Camera _camera;
+    private WireController activeWire;
 
     void OnEnable()
     {
+
+    }
+
+    private void Start()
+    {
+        _camera = GameObject.FindWithTag("MinigameCamera").GetComponent<Camera>();
+        box = GetComponent<BoxCollider>();
+
+        float boxSize = Mathf.Min(box.size.x, box.size.y);
+        spacing = boxSize / (float)boardSize;
+        cellSize = spacing / 2.0f;
+
         // fill the screwCoordinates array with all possible coordinates of the inside of the board
-        int index = 0; 
+        int index = 0;
         for (int row = 0; row < boardSize; row++)
         {
             for (int col = 0; col < boardSize; col++)
             {
-                screwCoordinates[index++] = new Vector3((col - boardSize/2) * spacing, (row - boardSize/2) * spacing, offset) + transform.position;
+                screwCoordinates[index++] = new Vector3((col - boardSize / 2) * spacing, (row - boardSize / 2) * spacing, offset) + transform.position;
             }
         }
         Shuffle<Vector3>(screwCoordinates);
@@ -52,11 +68,18 @@ public class WireGameManager : MonoBehaviour
             wireCoordinates[index++] = new Vector3((1 + boardSize / 2) * spacing, (row - boardSize / 2) * spacing, offset) + transform.position;
         }
         Shuffle<Vector3>(wireCoordinates);
-    }
 
-    private void Start()
-    {
-        _camera = GameObject.FindWithTag("MinigameCamera").GetComponent<Camera>();
+        // fill the empty spaces in the board with empty objects
+        for (int row = 0; row < boardSize; row++)
+        {
+            for (int col = 0; col < boardSize; col++)
+            {
+                if (board[row, col] == null)
+                {
+                    board[row, col] = new GameObject();
+                }
+            }
+        }
 
         StartGame();
     }
@@ -66,6 +89,45 @@ public class WireGameManager : MonoBehaviour
     {
         if (!test && !GameManager.instance.IsInPipeGame()) return;
 
+        // check if a wire has been clicked
+        if (Mouse.current.leftButton.wasPressedThisFrame && !gameOver)
+        {
+            Ray ray = _camera.ScreenPointToRay(Mouse.current.position.ReadValue());
+            Debug.DrawRay(ray.origin, ray.direction * 100f, Color.red, 2f, false);
+            if (Physics.Raycast(ray, out RaycastHit hit, 50.0f))
+            {
+                Debug.DrawLine(ray.origin, hit.point, Color.green, 2f);
+                foreach (WireController wire in wires)
+                {
+                    if (hit.transform == wire.transform)
+                    {
+                        activeWire = wire;
+                    }
+                }
+            }
+        }
+        // set the active wire to null if the mouse button is released
+        else if (Mouse.current.leftButton.wasReleasedThisFrame)
+        {
+            activeWire = null;
+        }
+        // drag the wires using the mouse
+        else if (Mouse.current.leftButton.isPressed)
+        {
+            Ray ray = _camera.ScreenPointToRay(Mouse.current.position.ReadValue());
+            Debug.DrawRay(ray.origin, ray.direction * 100f, Color.red, 2f, false);
+            if (Physics.Raycast(ray, out RaycastHit hit, 50.0f))
+            {
+                Debug.DrawLine(ray.origin, hit.point, Color.green, 2f);
+                foreach (GameObject gameObject in board)
+                {
+                    if (hit.transform == gameObject.transform)
+                    {
+
+                    }
+                }
+            }
+        }
     }
 
     private void StartGame()
@@ -74,12 +136,21 @@ public class WireGameManager : MonoBehaviour
         int index = 0;
         foreach (string color in screwColors)
         {
-            ScrewController screw1 = Instantiate(screw, screwCoordinates[index], screw.transform.rotation, GetComponent<Transform>()).GetComponent<ScrewController>();
+            // add screw1 to the board
+            int row = (int) (((screwCoordinates[index].y - transform.position.y) / spacing) + boardSize / 2);
+            int column = (int) (((screwCoordinates[index].x - transform.position.x) / spacing) + boardSize / 2);
+            board[row, column] = Instantiate(screw, screwCoordinates[index], screw.transform.rotation, GetComponent<Transform>());
+            ScrewController screw1 = board[row, column].GetComponent<ScrewController>();
             screw1.SetColor(color);
             screw1.transform.localScale = new Vector3(cellSize, cellSize, cellSize);
             screws[index++] = screw1;
 
-            ScrewController screw2 = Instantiate(screw, screwCoordinates[index], screw.transform.rotation, GetComponent<Transform>()).GetComponent<ScrewController>();
+
+            // add screw2 to the board
+            row = (int) (((screwCoordinates[index].y - transform.position.y) / spacing) + boardSize / 2);
+            column = (int) (((screwCoordinates[index].x - transform.position.x) / spacing) + boardSize / 2);
+            board[row, column] = Instantiate(screw, screwCoordinates[index], screw.transform.rotation, GetComponent<Transform>());
+            ScrewController screw2 = board[row, column].GetComponent<ScrewController>();
             screw2.SetColor(color);
             screw2.transform.localScale = new Vector3(cellSize, cellSize, cellSize);
             screw2.Rotate();
@@ -107,7 +178,7 @@ public class WireGameManager : MonoBehaviour
         while (n > 1)
         {
             n--;
-            int k = Random.Range(0, n);
+            int k = UnityEngine.Random.Range(0, n);
             T value = list[k];
             list[k] = list[n];
             list[n] = value;

@@ -3,9 +3,6 @@ using UnityEngine;
 public class WireController : MonoBehaviour
 {
     private string color;
-    private bool gameOver = false;
-    private bool test = true;
-    private Camera _camera;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
