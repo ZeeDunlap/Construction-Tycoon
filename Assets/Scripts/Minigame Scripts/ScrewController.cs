@@ -1,7 +1,5 @@
 using UnityEngine;
-using UnityEngine.Device;
 using UnityEngine.InputSystem;
-using static UnityEngine.GraphicsBuffer;
 
 public class ScrewController : MonoBehaviour
 {
@@ -104,4 +102,21 @@ public class ScrewController : MonoBehaviour
     {
         this.partner = partner;
     }
+
+    public bool MatchesWire(WireController wire)
+    {
+        if (color == "gold" && wire.GetColor() == "black")
+        {
+            return true;
+        }
+        if (color == "silver" && wire.GetColor() == "white")
+        {
+            return true;
+        }
+        if (color == "green" && wire.GetColor() == "copper")
+        {
+            return true;
+        }
+        return false;
+    } 
 }

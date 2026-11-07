@@ -1,8 +1,11 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 public class WireController : MonoBehaviour
 {
     private string color;
+    private bool pathComplete;
+    private List<GameObject> path = new List<GameObject>();
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -29,5 +32,37 @@ public class WireController : MonoBehaviour
             GetComponent<Renderer>().material.color = Color.white;
             GetComponent<Renderer>().material.SetFloat("_Smoothness", 0);
         }
+    }
+    public string GetColor()
+    {
+        return color;
+    }
+
+    public void AddToPath(GameObject gameObject)
+    {
+        path.Add(gameObject);
+    }
+    public void Completepath()
+    {
+        pathComplete = true;
+    }
+    // method to remove a path if a it is not completed
+    public void ErasePath()
+    {
+        if (!pathComplete)
+        {
+            foreach (GameObject wire in path)
+            {
+                Destroy(wire);
+            }
+            path = new List<GameObject>();
+        }
+    }
+    // method to reset the path when the player clicks the starting wire
+    // of a completed path
+    public void ResetPath()
+    {
+        pathComplete = false;
+        ErasePath();
     }
 }
