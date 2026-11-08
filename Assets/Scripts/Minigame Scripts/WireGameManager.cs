@@ -10,6 +10,7 @@ public class WireGameManager : MonoBehaviour
     public GameObject completeButton;
 
     private bool gameOver = false;
+    private int pathsCompleted = 0;
     private int offset = 0;
     private float spacing;
     private static int boardSize = 5;
@@ -48,7 +49,6 @@ public class WireGameManager : MonoBehaviour
                 screwCoordinates[index++] = new Vector3((col - boardSize / 2) * spacing, (row - boardSize / 2) * spacing, offset) + transform.position;
             }
         }
-        Shuffle<Vector3>(screwCoordinates);
 
         // fill the wireCoordinates array with the coordinates that are to the left and right sides of the board
         index = 0;
@@ -60,7 +60,6 @@ public class WireGameManager : MonoBehaviour
         {
             wireCoordinates[index++] = new Vector3((1 + boardSize / 2) * spacing, (row - boardSize / 2) * spacing, offset) + transform.position;
         }
-        Shuffle<Vector3>(wireCoordinates);
 
         StartGame();
     }
@@ -70,7 +69,6 @@ public class WireGameManager : MonoBehaviour
     {
         if (!test && !GameManager.instance.IsInPipeGame()) return;
 
-        // check if a wire has been clicked
         if (Mouse.current.leftButton.wasPressedThisFrame && !gameOver)
         {
             Ray ray = _camera.ScreenPointToRay(Mouse.current.position.ReadValue());
@@ -78,11 +76,18 @@ public class WireGameManager : MonoBehaviour
             if (Physics.Raycast(ray, out RaycastHit hit, 50.0f))
             {
                 Debug.DrawLine(ray.origin, hit.point, Color.green, 2f);
+                // check if a wire has been clicked
                 if (hit.transform.name == "Wire(Clone)" && activeWire == null)
                 {
                     activeWire = hit.transform.gameObject;
                 }
+                // check if a screw has been clicked
+                else if (hit.transform.name == "Screw(Clone)")
+                {
+                    hit.transform.GetComponent<ScrewController>().Toggle();
+                }
             }
+
         }
         // set the active wire to null if the mouse button is released
         else if (Mouse.current.leftButton.wasReleasedThisFrame && activeWire != null)
@@ -100,22 +105,33 @@ public class WireGameManager : MonoBehaviour
                 Debug.DrawLine(ray.origin, hit.point, Color.green, 2f);
                 if (activeWire != null)
                 {
+                    WireController activeWireController = activeWire.GetComponent<WireController>();
                     if (hit.transform.name == "EmptySpace(Clone)")
                     {
                         GameObject newWire = Instantiate(activeWire, hit.transform);
-                        activeWire.GetComponent<WireController>().AddToPath(newWire);
-                        newWire.transform.localScale = Vector3.one;
+                        activeWireController.AddToPath(newWire);
+                        newWire.transform.localScale = new Vector3(1, .5f, .5f);
                         newWire.transform.localPosition = Vector3.zero;
                     }
                     else if (hit.transform.name == "Screw(Clone)")
                     {
-                        if (hit.transform.GetComponent<ScrewController>().MatchesWire(activeWire.GetComponent<WireController>()))
+                        if (hit.transform.GetComponent<ScrewController>().MatchesWire(activeWireController))
                         {
                             GameObject newWire = Instantiate(activeWire, hit.transform);
-                            activeWire.GetComponent<WireController>().AddToPath(newWire);
+                            activeWireController.AddToPath(newWire);
                             newWire.transform.localScale = Vector3.one;
                             newWire.transform.localPosition = Vector3.zero;
-                            activeWire.GetComponent<WireController>().Completepath();
+                            activeWireController.Completepath();
+
+                            pathsCompleted++;
+                            if (pathsCompleted == wires.Length)
+                            {
+                                completeButton.SetActive(true);
+                            }
+                        }
+                        else
+                        {
+                            activeWireController.ErasePath();
                         }
                         activeWire = null;
                     }
@@ -125,8 +141,34 @@ public class WireGameManager : MonoBehaviour
         }
     }
 
+    public void RestartGame()
+    {
+        completeButton.SetActive(false);
+        pathsCompleted = 0;
+
+        foreach (ScrewController screw in screws)
+        {
+            Destroy(screw.gameObject);
+        }
+        foreach (WireController wire in wires)
+        {
+            Destroy(wire.gameObject);
+        }
+        foreach (GameObject empty in board)
+        {
+            Destroy(empty);
+        }
+
+        StartGame();
+
+    }
+
     private void StartGame()
     {
+        Shuffle<Vector3>(screwCoordinates);
+        Shuffle<Vector3>(wireCoordinates);
+
+
         // place the six screws
         int index = 0;
         foreach (string color in screwColors)
@@ -175,7 +217,7 @@ public class WireGameManager : MonoBehaviour
                 GameObject temp = Instantiate(emptySpace, new Vector3((col - boardSize / 2) * spacing, (row - boardSize / 2) * spacing, offset) + transform.position, new Quaternion(0, 0, 0, 0), GetComponent<Transform>());
                 temp.transform.localScale = new Vector3(cellSize, cellSize, cellSize);
                 board[row, col] = temp;
-                board[row, col].AddComponent<BoxCollider>();
+                board[row, col].AddComponent<BoxCollider>().transform.localScale = new Vector3(spacing, spacing, cellSize);
             }
         }
         Destroy(emptySpace);

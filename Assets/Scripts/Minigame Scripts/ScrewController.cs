@@ -5,9 +5,7 @@ public class ScrewController : MonoBehaviour
 {
     private int[] coordinates = new int[2];
     private string color;
-    private bool test = true;
     private bool up = true;
-    private bool gameOver = false;
     private ScrewController partner;
     private Camera _camera;
 
@@ -21,23 +19,6 @@ public class ScrewController : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (!test && !GameManager.instance.IsInPipeGame()) return;
-        if (Mouse.current.leftButton.wasPressedThisFrame && !gameOver)
-        {
-            Ray ray = _camera.ScreenPointToRay(Mouse.current.position.ReadValue());
-            Debug.DrawRay(ray.origin, ray.direction * 100f, Color.red, 2f, false);
-            if (Physics.Raycast(ray, out RaycastHit hit, 50.0f))
-            {
-                
-                Debug.DrawLine(ray.origin, hit.point, Color.green, 2f);
-                Debug.Log($"Hit: {hit.transform.name}");
-                // If ray hit this target, toggle the screw pair
-                if (hit.transform == transform)
-                {
-                    Toggle();
-                }
-            }
-        }
 
     }
 
