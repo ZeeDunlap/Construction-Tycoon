@@ -26,5 +26,10 @@ namespace Saving
             }
             Debug.Log("Done Loading Quests!");
         }
+
+        public QuestData GetQuest(string questId)
+        {
+            return _quests.Find((quest) => quest.Id == questId);
+        }
     }
 }
