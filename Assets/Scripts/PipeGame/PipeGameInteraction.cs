@@ -11,10 +11,12 @@ public class PipeGameInteraction : MonoBehaviour
     
     private Canvas _hud;
     private Canvas _pipeGameHud;
+    private GameManager _gameManager;
     private bool _lookingAt;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        _gameManager = GameObject.Find("GameManager").GetComponent<GameManager>();
         _hud = GameObject.FindWithTag("HUD").GetComponent<Canvas>();
         _pipeGameHud = gameObject.GetComponentInChildren<Canvas>();
     }
@@ -37,8 +39,8 @@ public class PipeGameInteraction : MonoBehaviour
         if (_lookingAt)
         {
             Cursor.lockState = CursorLockMode.None;
-            GameManager.instance.DisablePlayerControl();
-            GameManager.instance.SetIsInPipeGame(true);
+            _gameManager.DisablePlayerControl();
+            _gameManager.SetIsInPipeGame(true);
             input.camera.enabled = false;
             gameCamera.enabled = true;
             interactionTip.SetActive(false);
@@ -54,8 +56,8 @@ public class PipeGameInteraction : MonoBehaviour
         gameCamera.enabled = false;
         input.camera.enabled = true;
         _pipeGameHud.enabled = false;
-        GameManager.instance.SetIsInPipeGame(false);
-        GameManager.instance.EnablePlayerControl();
+        _gameManager.SetIsInPipeGame(false);
+        _gameManager.EnablePlayerControl();
         _hud.enabled = true;
     }
 }

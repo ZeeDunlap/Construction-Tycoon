@@ -14,6 +14,7 @@ public class PipeController : MonoBehaviour
     
     private Canvas canvas;
     private Camera _camera;
+    private GameManager _gameManager;
 
     // attributes that are used to check if a path from start to end has been created
     public bool start;
@@ -29,6 +30,7 @@ public class PipeController : MonoBehaviour
     void Start()
     {
         boardManager = gameObject.GetComponentInParent<BoardManager>();
+        _gameManager = GameObject.Find("GameManager").GetComponent<GameManager>();
         _camera = GameObject.FindWithTag("MinigameCamera").GetComponent<Camera>();
         // scale the size of the pipes based on the size of the UI
         // canvas = GetComponentInParent<Canvas>();
@@ -79,7 +81,7 @@ public class PipeController : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (!GameManager.instance.IsInPipeGame()) return;
+        if (!_gameManager.IsInPipeGame()) return;
         if (Mouse.current.leftButton.wasPressedThisFrame)
         {
             Ray ray = _camera.ScreenPointToRay(Mouse.current.position.ReadValue());

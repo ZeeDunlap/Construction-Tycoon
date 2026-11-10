@@ -1,21 +1,25 @@
 
-using Saving;
+using Management;
 using UnityEngine;
 
 public class GameManager : MonoBehaviour
 {
-    public static GameManager instance = null;
-    private static Quests _quests;
+    private QuestManager _questManager = new QuestManager();
+    private PlayerData _playerData;
     private bool _playerActive = true;
     private bool _inPipeGame = false;
-
-    public void Start()
+    
+    
+    public void Awake()
     {
-        // if (instance) throw new Exception("Two Game Managers are not allowed!");
-        instance = this;
-        _quests = new Quests();
+        
     }
 
+    public QuestManager GetQuestManager()
+    {
+        return _questManager;
+    }
+    
     public void DisablePlayerControl()
     {
         _playerActive = false;
