@@ -1,0 +1,24 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
+    <Style src="project://database/Assets/UI/Styles/quests.uss?fileID=7433441132597879392&amp;guid=265ce0b758270f64d98fdcd7b32d81c7&amp;type=3#quests"/>
+    <ui:GroupBox data-source-type="Management.QuestManager, Assembly-CSharp" name="QuestHUD" enabled="true" class="quest" style="width: 443px; border-top-right-radius: 0; border-bottom-right-radius: 15px; background-color: rgba(31, 31, 31, 0.502); display: flex; visibility: hidden;">
+        <ui:Label text="Quest Name" data-source-type="Management.QuestManager, Assembly-CSharp" data-source-path="" name="QuestTitle" class="quest-title" style="height: 25px; width: 323px; color: rgb(255, 255, 255);">
+            <Bindings>
+                <ui:DataBinding property="text" data-source-type="Management.QuestManager, Assembly-CSharp" data-source-path="activeQuestName" binding-mode="ToTarget"/>
+            </Bindings>
+        </ui:Label>
+        <ui:Label text="Quest Description" data-source-type="Management.QuestManager, Assembly-CSharp" data-source-path="" name="QuestDescription" class="quest-description" style="height: 45px; width: 426px; -unity-text-align: upper-left; white-space: normal; color: rgb(255, 255, 255);">
+            <Bindings>
+                <ui:DataBinding property="text" data-source-type="Management.QuestManager, Assembly-CSharp" data-source-path="activeQuestDescription" binding-mode="ToTarget"/>
+            </Bindings>
+        </ui:Label>
+        <ui:ProgressBar value="0" title="" name="QuestProgress" style="width: 427px; height: 25px;">
+            <Bindings>
+                <ui:DataBinding property="highValue" data-source-path="maxProgress" binding-mode="ToTarget"/>
+                <ui:DataBinding property="value" data-source-path="currentProgress" binding-mode="ToTarget"/>
+            </Bindings>
+        </ui:ProgressBar>
+        <Bindings>
+            <ui:DataBinding property="style.visibility" data-source-path="hasActiveQuest" binding-mode="ToTarget" source-to-ui-converters="Visibility"/>
+        </Bindings>
+    </ui:GroupBox>
+</ui:UXML>

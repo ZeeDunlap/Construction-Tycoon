@@ -1,0 +1,21 @@
+:root {
+}
+
+.quest-title {
+    -unity-font-style: bold;
+    font-size: 20px;
+}
+
+.quest-description {
+    -unity-text-align: upper-left;
+    font-size: 18px;
+}
+
+.quest-progress {
+}
+
+.quest {
+    background-color: rgba(120, 120, 120, 0.502);
+    border-bottom-right-radius: 0;
+    border-top-right-radius: 25px;
+}
