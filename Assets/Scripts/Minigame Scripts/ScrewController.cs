@@ -55,9 +55,10 @@ public class ScrewController : MonoBehaviour
         return this.color;
     }
 
-    public void SetCoordinates(int[] coordinates)
+    public void SetCoordinates(int row, int column)
     {
-        this.coordinates = coordinates;
+        this.coordinates[0] = row;
+        this.coordinates[1] = column;
     }
     public void SetColor(string color)
     {

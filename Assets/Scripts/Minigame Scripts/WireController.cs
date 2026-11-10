@@ -10,7 +10,7 @@ public class WireController : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        
+        path.Add(gameObject);
     }
 
     // Update is called once per frame
@@ -64,9 +64,14 @@ public class WireController : MonoBehaviour
         {
             foreach (GameObject wire in path)
             {
+                if (wire == gameObject)
+                {
+                    continue;
+                }
                 Destroy(wire);
             }
             path = new List<GameObject>();
+            path.Add(gameObject);
         }
     }
     // method to reset the path when the player clicks the starting wire

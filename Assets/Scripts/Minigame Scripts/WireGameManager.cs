@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -37,7 +38,7 @@ public class WireGameManager : MonoBehaviour
         box = GetComponent<BoxCollider>();
 
         float boxSize = Mathf.Min(box.size.x, box.size.y);
-        spacing = boxSize / (float)boardSize;
+        spacing = boxSize / boardSize;
         cellSize = spacing / 2.0f;
 
         // fill the screwCoordinates array with all possible coordinates of the inside of the board
@@ -109,17 +110,7 @@ public class WireGameManager : MonoBehaviour
                     WireController activeWireController = activeWire.GetComponent<WireController>();
                     if (hit.transform.name == "EmptySpace(Clone)" && hit.transform.childCount == 0)
                     {
-                        GameObject newWire = Instantiate(activeWire, hit.transform);
-                        newWire.transform.localScale = new Vector3(1, .5f, .5f);
-                        newWire.transform.localPosition = Vector3.zero;
-
-                        // check which direction the wire should face
-                        if (activeWireController.GetLastWire() != null && newWire.transform.position.y != activeWireController.GetLastWire().transform.position.y)
-                        {
-                            newWire.transform.Rotate(new Vector3(90, 0, 0));
-                        }
-
-                        activeWireController.AddToPath(newWire);
+                        PlaceWire(hit.transform.gameObject, activeWire);
                     }
                     // if the space is a screw, check if the wire matches the screw
                     else if (hit.transform.name == "Screw(Clone)")
@@ -127,11 +118,10 @@ public class WireGameManager : MonoBehaviour
                         // if the wire and screw match, complete the path
                         if (hit.transform.GetComponent<ScrewController>().MatchesWire(activeWireController))
                         {
-                            GameObject newWire = Instantiate(activeWire, hit.transform);
-                            activeWireController.AddToPath(newWire);
-                            newWire.transform.localScale = Vector3.one;
-                            newWire.transform.localPosition = Vector3.zero;
+                            ScrewController screw = hit.transform.GetComponent<ScrewController>();
+                            PlaceWire(board[screw.GetCoordinates()[0], screw.GetCoordinates()[1]], activeWire);
                             activeWireController.Completepath();
+                            
 
                             // check if this was the last wire
                             pathsCompleted++;
@@ -192,6 +182,7 @@ public class WireGameManager : MonoBehaviour
             ScrewController screw1 = board[row, column].GetComponent<ScrewController>();
             screw1.SetColor(color);
             screw1.transform.localScale = new Vector3(cellSize, cellSize, cellSize);
+            screw1.SetCoordinates(row, column);
             screws[index++] = screw1;
 
 
@@ -202,6 +193,7 @@ public class WireGameManager : MonoBehaviour
             ScrewController screw2 = board[row, column].GetComponent<ScrewController>();
             screw2.SetColor(color);
             screw2.transform.localScale = new Vector3(cellSize, cellSize, cellSize);
+            screw2.SetCoordinates(row, column);
             screw2.Rotate();
             screws[index++] = screw2;
 
@@ -234,6 +226,56 @@ public class WireGameManager : MonoBehaviour
         }
         Destroy(emptySpace);
 
+    }
+
+    private void PlaceWire(GameObject cell, GameObject activeWire)
+    {
+        GameObject wire = Instantiate(activeWire, cell.transform);
+        wire.transform.localScale = new Vector3(1, .5f, .5f);
+        wire.transform.localPosition = Vector3.zero;
+
+        WireController wireController = activeWire.GetComponent<WireController>();
+
+        // check which direction the wire should face
+        // and offset it so that it goes from the center of one cell to the center of the next cell
+        if (Mathf.Abs(wire.transform.position.x - wireController.GetLastWire().transform.position.x) > spacing)
+        {
+            if (wire.transform.position.x < wireController.GetLastWire().transform.position.x)
+            {
+                wire.transform.localPosition += new Vector3(spacing * 2.25f, 0, 0);
+            }
+            else if (wire.transform.position.x > wireController.GetLastWire().transform.position.x)
+            {
+                wire.transform.localPosition += new Vector3(-spacing * 2.25f, 0, 0);
+            }
+        }
+        else if (wire.transform.position.y == wireController.GetLastWire().transform.position.y)
+        {
+            if (wire.transform.position.x < wireController.GetLastWire().transform.position.x)
+            {
+                wire.transform.localPosition += new Vector3(spacing * 2.25f, 0, 0);
+            }
+            else if (wire.transform.position.x > wireController.GetLastWire().transform.position.x)
+            {
+                wire.transform.localPosition += new Vector3(-spacing * 2.25f, 0, 0);
+            }
+        }
+        else
+        {
+            if (wire.transform.position.y < wireController.GetLastWire().transform.position.y)
+            {
+                wire.transform.localPosition += new Vector3(0, spacing * 2.25f, 0);
+                wire.transform.Rotate(new Vector3(90, 0, 0));
+            }
+            else if (wire.transform.position.y > wireController.GetLastWire().transform.position.y)
+            {
+                wire.transform.localPosition += new Vector3(0, -spacing * 2.25f, 0);
+                wire.transform.Rotate(new Vector3(90, 0, 0));
+            }
+        }
+
+
+        wireController.AddToPath(wire);
     }
 
     public void Shuffle<T>(IList<T> list)
