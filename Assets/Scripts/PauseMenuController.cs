@@ -6,6 +6,8 @@ public class PauseMenuController : MonoBehaviour
 {
     [SerializeField] private GameObject pausePanel;
     [SerializeField] private GameObject pauseHint;
+    [SerializeField] private GameObject settingsPanel;
+    [SerializeField] private GameObject pausePanel;
 
 
     private bool isPaused;
@@ -26,6 +28,10 @@ public class PauseMenuController : MonoBehaviour
             Debug.LogError("Pause Panel is not assigned!", this);
             enabled = false;
             return;
+        }
+        if (settingsPanel != null)
+        {
+            settingsPanel.SetActive(false);
         }
 
         pausePanel.SetActive(false);
@@ -109,9 +115,9 @@ public class PauseMenuController : MonoBehaviour
         Time.timeScale = 1f;
         Application.Quit();
 
-#if UNITY_EDITOR
-        UnityEditor.EditorApplication.isPlaying = false;
-#endif
+        #if UNITY_EDITOR
+            UnityEditor.EditorApplication.isPlaying = false;
+        #endif
     }
 
     private void OnDestroy()
@@ -163,6 +169,18 @@ public class PauseMenuController : MonoBehaviour
 
         // Close the menu and return to gameplay.
         Resume();
+    }
+
+    public void OpenSettings()
+    {
+        pausePanel.SetActive(false);
+        settingsPanel.SetActive(true);
+    }
+
+    public void CloseSettings()
+    {
+        settingsPanel.SetActive(false);
+        pausePanel.SetActive(true);
     }
 
 }
