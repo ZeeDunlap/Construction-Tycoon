@@ -6,6 +6,7 @@ public class ScrewController : MonoBehaviour
     private int[] coordinates = new int[2];
     private string color;
     private bool up = true;
+    private bool canBeToggled = true;
     private ScrewController partner;
     private Camera _camera;
 
@@ -25,8 +26,11 @@ public class ScrewController : MonoBehaviour
     // toggle this screw pair
     public void Toggle()
     {
-        Rotate();
-        partner.Rotate();
+        if (canBeToggled)
+        {
+            Rotate();
+            partner.Rotate();
+        }
     }
 
     // raise/lower and rotate this screw
@@ -53,6 +57,14 @@ public class ScrewController : MonoBehaviour
     public string GetColor()
     {
         return this.color;
+    }
+    public ScrewController GetPartner()
+    {
+        return this.partner;
+    }
+    public bool CanBeToggled()
+    {
+        return this.canBeToggled;
     }
 
     public void SetCoordinates(int row, int column)
@@ -84,19 +96,26 @@ public class ScrewController : MonoBehaviour
     {
         this.partner = partner;
     }
+    public void SetCanBeToggled(bool canBeToggled)
+    {
+        this.canBeToggled = canBeToggled;
+    }
 
     public bool MatchesWire(WireController wire)
     {
         if (color == "gold" && wire.GetColor() == "black")
         {
+            canBeToggled = false;
             return true;
         }
         if (color == "silver" && wire.GetColor() == "white")
         {
+            canBeToggled = false;
             return true;
         }
         if (color == "green" && wire.GetColor() == "copper")
         {
+            canBeToggled = false;
             return true;
         }
         return false;

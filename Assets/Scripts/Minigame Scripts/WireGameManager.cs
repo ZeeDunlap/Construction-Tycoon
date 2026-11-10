@@ -81,9 +81,25 @@ public class WireGameManager : MonoBehaviour
                 if (hit.transform.name == "Wire(Clone)" && activeWire == null)
                 {
                     activeWire = hit.transform.gameObject;
+
+                    // disconnect the wire from the screw
+                    // allow the screw to be toggled again
+                    foreach (ScrewController screw in screws)
+                    {
+                        if (!screw.GetComponent<ScrewController>().CanBeToggled() && 
+                            screw.GetComponent<ScrewController>().MatchesWire(activeWire.GetComponent<WireController>()))
+                        {
+                            screw.GetComponent<ScrewController>().SetCanBeToggled(true);
+                            pathsCompleted--;
+                        }
+                    }
+                    activeWire.GetComponent<WireController>().ResetPath();
                 }
                 // check if a screw has been clicked
-                else if (hit.transform.name == "Screw(Clone)")
+                // if the lowered screw is beneath a wire, the pair can not be toggled
+                else if (hit.transform.name == "Screw(Clone)" &&
+                    board[hit.transform.GetComponent<ScrewController>().GetPartner().GetCoordinates()[0], 
+                    hit.transform.GetComponent<ScrewController>().GetPartner().GetCoordinates()[1]].transform.childCount == 0)
                 {
                     hit.transform.GetComponent<ScrewController>().Toggle();
                 }
@@ -127,6 +143,7 @@ public class WireGameManager : MonoBehaviour
                             pathsCompleted++;
                             if (pathsCompleted == wires.Length)
                             {
+                                gameOver = true;
                                 completeButton.SetActive(true);
                             }
                         }
@@ -145,6 +162,7 @@ public class WireGameManager : MonoBehaviour
 
     public void RestartGame()
     {
+        gameOver = false;
         completeButton.SetActive(false);
         pathsCompleted = 0;
 
