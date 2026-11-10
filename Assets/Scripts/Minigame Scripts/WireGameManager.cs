@@ -67,9 +67,9 @@ public class WireGameManager : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (!test && !GameManager.instance.IsInPipeGame()) return;
+        if (!test && !GameManager.instance.IsInPipeGame() || gameOver) return;
 
-        if (Mouse.current.leftButton.wasPressedThisFrame && !gameOver)
+        if (Mouse.current.leftButton.wasPressedThisFrame)
         {
             Ray ray = _camera.ScreenPointToRay(Mouse.current.position.ReadValue());
             Debug.DrawRay(ray.origin, ray.direction * 100f, Color.red, 2f, false);
@@ -105,16 +105,26 @@ public class WireGameManager : MonoBehaviour
                 Debug.DrawLine(ray.origin, hit.point, Color.green, 2f);
                 if (activeWire != null)
                 {
+                    // if the space is empty, place a wire
                     WireController activeWireController = activeWire.GetComponent<WireController>();
-                    if (hit.transform.name == "EmptySpace(Clone)")
+                    if (hit.transform.name == "EmptySpace(Clone)" && hit.transform.childCount == 0)
                     {
                         GameObject newWire = Instantiate(activeWire, hit.transform);
-                        activeWireController.AddToPath(newWire);
                         newWire.transform.localScale = new Vector3(1, .5f, .5f);
                         newWire.transform.localPosition = Vector3.zero;
+
+                        // check which direction the wire should face
+                        if (activeWireController.GetLastWire() != null && newWire.transform.position.y != activeWireController.GetLastWire().transform.position.y)
+                        {
+                            newWire.transform.Rotate(new Vector3(90, 0, 0));
+                        }
+
+                        activeWireController.AddToPath(newWire);
                     }
+                    // if the space is a screw, check if the wire matches the screw
                     else if (hit.transform.name == "Screw(Clone)")
                     {
+                        // if the wire and screw match, complete the path
                         if (hit.transform.GetComponent<ScrewController>().MatchesWire(activeWireController))
                         {
                             GameObject newWire = Instantiate(activeWire, hit.transform);
@@ -123,12 +133,14 @@ public class WireGameManager : MonoBehaviour
                             newWire.transform.localPosition = Vector3.zero;
                             activeWireController.Completepath();
 
+                            // check if this was the last wire
                             pathsCompleted++;
                             if (pathsCompleted == wires.Length)
                             {
                                 completeButton.SetActive(true);
                             }
                         }
+                        // if the wire and screw do not match, erase the path
                         else
                         {
                             activeWireController.ErasePath();

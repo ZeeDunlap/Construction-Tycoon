@@ -37,6 +37,17 @@ public class WireController : MonoBehaviour
     {
         return color;
     }
+    public GameObject GetLastWire()
+    {
+        if (path.Count == 0)
+        {
+            return null;
+        }
+        else
+        {
+            return path[path.Count - 1];
+        }
+    }
 
     public void AddToPath(GameObject gameObject)
     {
