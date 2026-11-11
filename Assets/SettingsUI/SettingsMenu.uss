@@ -1,0 +1,58 @@
+VisualElement {
+}
+
+.settings-root {
+    flex-grow: 1;
+    justify-content: center;
+    align-items: center;
+    background-color: rgba(0, 0, 0, 0.75);
+}
+
+.settings-container {
+    width: 850px;
+    height: 700px;
+    padding: 35px;
+    background-color: rgb(30, 38, 50);
+    border-top-left-radius: 12px;
+    border-top-right-radius: 12px;
+    border-bottom-left-radius: 12px;
+    border-bottom-right-radius: 12px;
+    align-items: stretch;
+}
+
+.settings-title {
+    font-size: 32px;
+    -unity-font-style: bold;
+    color: rgb(255, 255, 255);
+    -unity-text-align: middle-center;
+    margin-bottom: 35px;
+}
+
+.section-title {
+    font-size: 18px;
+    -unity-font-style: bold;
+    color: rgb(100, 180, 255);
+    margin-top: 15px;
+    margin-bottom: 15px;
+}
+
+
+
+#MasterVolumeLabel,
+#MusicVolumeLabel {
+    color: rgb(255, 255, 255);
+    font-size: 14px;
+}
+
+
+.setting-row {
+    flex-direction: row;
+    align-items: center;
+    margin-bottom: 18px;
+    width: 100%;
+}
+
+.setting-row Slider {
+    flex-grow: 1;
+}
+
