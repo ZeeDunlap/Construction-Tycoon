@@ -1,3 +1,5 @@
+using System.Collections;
+using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -28,8 +30,10 @@ public class ScrewController : MonoBehaviour
     {
         if (canBeToggled)
         {
-            Rotate();
-            partner.Rotate();
+            //Rotate();
+            //partner.Rotate();
+            StartCoroutine("MoveOverTime");
+            partner.StartCoroutine("MoveOverTime");
         }
     }
 
@@ -48,6 +52,40 @@ public class ScrewController : MonoBehaviour
             transform.Translate(new Vector3(0, 0, -0.5f));
             up = true;
         }
+    }
+
+    IEnumerator MoveOverTime()
+    {
+        Vector3 distance;
+        Vector3 rotation;
+        Vector3 startPosition = transform.position;
+        float elapsedTime = 0f;
+        float duration = 0.5f;
+
+        if (up)
+        {
+            distance = new Vector3(0, 0, 0.5f);
+            rotation = new Vector3(0, 0, -270);
+            up = false;
+        }
+        else
+        {
+            distance = new Vector3(0, 0, -0.5f);
+            rotation = new Vector3(0, 0, 270);
+            up = true;
+        }
+
+        while (elapsedTime < duration)
+        {
+            transform.transform.Translate(distance * Time.deltaTime * (1/duration));
+            transform.transform.Rotate(rotation * Time.deltaTime * (1/duration));
+
+            elapsedTime += Time.deltaTime;
+            yield return null; // Wait until the next frame before looping
+        }
+
+        // Snap precisely to the target at the end to correct minor rounding errors
+        transform.position = startPosition + distance;
     }
 
     public int[] GetCoordinates()
