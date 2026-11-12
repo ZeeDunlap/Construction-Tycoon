@@ -32,7 +32,6 @@ public class PlayerController : MonoBehaviour
         _animator = gameObject.GetComponentInChildren<Animator>();
         _input = gameObject.GetComponent<PlayerInput>();
         _input.camera.enabled = true;
-        Cursor.lockState = CursorLockMode.Locked;
     }
 
     // Update is called once per frame
@@ -41,7 +40,6 @@ public class PlayerController : MonoBehaviour
         if (Time.timeScale == 0f)
             return;
         // transform.rotation = _input.camera.transform.rotation
-        if(!_gameManager.IsPlayerControllable()) return;
         _animator.SetBool("IsGrounded", _controller.isGrounded);
         // lookRotation.x = Mathf.Clamp(lookRotation.x, -90f, 90f);
         // _input.camera.transform.Rotate(_rotation);
@@ -49,6 +47,7 @@ public class PlayerController : MonoBehaviour
 
     void FixedUpdate()
     {
+        if(!_gameManager.IsPlayerControllable()) return;
         ExecuteMovements();
     }
 
@@ -81,6 +80,7 @@ public class PlayerController : MonoBehaviour
 
     public void OnMove(InputAction.CallbackContext ctx)
     {
+        if(!_gameManager.IsPlayerControllable()) return;
         var movement = ctx.ReadValue<Vector2>();
         _horizontalInput = movement.x;
         _verticalInput = movement.y;
@@ -111,12 +111,13 @@ public class PlayerController : MonoBehaviour
 
     public void ReadStick(InputAction.CallbackContext context)
     {
+        if(!_gameManager.IsPlayerControllable()) return;
         Vector2 stickDirection = context.ReadValue<Vector2>().normalized;
 
         RotateAim(stickDirection, _input.currentControlScheme);
     }
 
-    public void RotateAim(Vector2 direction, string layout)
+    private void RotateAim(Vector2 direction, string layout)
     {
         // Debug.Log("Direction is: " + direction);
         // X is the value that determines Left and right (+1 = Left, -1 = Right)

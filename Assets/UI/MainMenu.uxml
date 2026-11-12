@@ -1,0 +1,11 @@
+<ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <Style src="project://database/Assets/UI/Styles/MainMenu.uss?fileID=7433441132597879392&amp;guid=be4b7a05295e39642bce657b36a4c247&amp;type=3#MainMenu"/>
+    <ui:VisualElement style="flex-grow: 1;">
+        <ui:Label text="Construction&#10;Tycoon" style="font-size: 64px; -unity-font-style: bold; padding-top: 188px; padding-bottom: 153px; padding-left: 25px;"/>
+        <ui:GroupBox style="width: 306px; left: 25px;">
+            <ui:Button text="Start New" class="menu-button" style="width: 280px; align-items: stretch; -unity-font-style: bold; -unity-text-align: middle-center;"/>
+            <ui:Button text="Settings" class="menu-button" style="width: 280px; -unity-font-style: bold;"/>
+            <ui:Button text="Quit" enable-rich-text="true" class="menu-button" style="width: 280px; -unity-font-style: bold;"/>
+        </ui:GroupBox>
+    </ui:VisualElement>
+</ui:UXML>

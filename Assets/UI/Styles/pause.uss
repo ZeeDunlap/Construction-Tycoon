@@ -1,0 +1,26 @@
+:root {
+}
+
+.button {
+}
+
+.option-button {
+    border-bottom-left-radius: 8px;
+    border-bottom-right-radius: 8px;
+    border-top-right-radius: 8px;
+    border-top-left-radius: 8px;
+    font-size: 24px;
+    text-shadow: 2px 2px 1px rgba(0, 0, 0, 0.2);
+    -unity-font-style: bold;
+}
+
+.header {
+    font-size: 64px;
+    text-shadow: 2px 2px 2px rgba(0, 0, 0, 0.557);
+    -unity-text-align: upper-left;
+    color: rgb(255, 255, 255);
+}
+
+.option-button:hover {
+    background-color: rgb(195, 116, 49);
+}

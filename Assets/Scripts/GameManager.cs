@@ -1,18 +1,46 @@
 
 using Management;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class GameManager : MonoBehaviour
 {
+    public InputActionAsset inputActionAsset;
+    
     private QuestManager _questManager = new QuestManager();
     private PlayerData _playerData;
+
+    private GameObject _pauseMenu;
+    private GameObject _Hud;
+    
     private bool _playerActive = true;
+    private bool _isPaused = false;
     private bool _inPipeGame = false;
+    
     
     
     public void Awake()
     {
-        
+        _pauseMenu = GameObject.Find("PauseMenu");
+        _Hud = GameObject.Find("HUD");
+        _pauseMenu.SetActive(false);
+        inputActionAsset.FindAction("Pause").performed += OnPause;
+        DisablePlayerControl();
+    }
+
+    private void OnPause(InputAction.CallbackContext obj)
+    {
+        _isPaused = !_isPaused;
+        if(_isPaused)
+        {
+            DisablePlayerControl();
+        }
+        else
+        {
+            EnablePlayerControl();
+        }
+        _pauseMenu.SetActive(_isPaused);
+        Cursor.lockState = _isPaused ? CursorLockMode.None : CursorLockMode.Locked;
     }
 
     public QuestManager GetQuestManager()
@@ -20,15 +48,17 @@ public class GameManager : MonoBehaviour
         return _questManager;
     }
     
-    public void DisablePlayerControl()
+    public void DisablePlayerControl(bool disableHud = true)
     {
         _playerActive = false;
+        if(disableHud) _Hud.SetActive(false);
     }
 
     public void EnablePlayerControl()
     {
         Cursor.lockState = CursorLockMode.Locked;
         _playerActive = true;
+        _Hud.SetActive(true);
     }
 
     public void SetIsInPipeGame(bool inPipeGame)
