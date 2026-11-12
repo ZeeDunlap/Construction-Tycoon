@@ -1,5 +1,4 @@
 using System.Collections.Generic;
-using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -18,7 +17,7 @@ public class WireGameManager : MonoBehaviour
     private float cellSize;
     private string[] screwColors = { "gold", "silver", "green" };
     private string[] wireColors = { "black", "white", "copper" };
-    private Vector3[] screwCoordinates = new Vector3[boardSize * boardSize];
+    private List<int[]> screwCoordinates = new List<int[]>();
     private Vector3[] wireCoordinates = new Vector3[boardSize * 2];
     private GameObject[,] board = new GameObject[boardSize, boardSize];
     private ScrewController[] screws = new ScrewController[6];
@@ -47,7 +46,7 @@ public class WireGameManager : MonoBehaviour
         {
             for (int col = 0; col < boardSize; col++)
             {
-                screwCoordinates[index++] = new Vector3((col - boardSize / 2) * spacing, (row - boardSize / 2) * spacing, offset) + transform.position;
+                screwCoordinates.Add(new int[] { row, col });
             }
         }
 
@@ -86,7 +85,7 @@ public class WireGameManager : MonoBehaviour
                     // allow the screw to be toggled again
                     foreach (ScrewController screw in screws)
                     {
-                        if (!screw.GetComponent<ScrewController>().CanBeToggled() && 
+                        if (!screw.GetComponent<ScrewController>().CanBeToggled() &&
                             screw.GetComponent<ScrewController>().MatchesWire(activeWire.GetComponent<WireController>()))
                         {
                             screw.GetComponent<ScrewController>().SetCanBeToggled(true);
@@ -98,7 +97,7 @@ public class WireGameManager : MonoBehaviour
                 // check if a screw has been clicked
                 // if the lowered screw is beneath a wire, the pair can not be toggled
                 else if (hit.transform.name == "Screw(Clone)" &&
-                    board[hit.transform.GetComponent<ScrewController>().GetPartner().GetCoordinates()[0], 
+                    board[hit.transform.GetComponent<ScrewController>().GetPartner().GetCoordinates()[0],
                     hit.transform.GetComponent<ScrewController>().GetPartner().GetCoordinates()[1]].transform.childCount == 0)
                 {
                     hit.transform.GetComponent<ScrewController>().Toggle();
@@ -117,44 +116,49 @@ public class WireGameManager : MonoBehaviour
         {
             Ray ray = _camera.ScreenPointToRay(Mouse.current.position.ReadValue());
             Debug.DrawRay(ray.origin, ray.direction * 100f, Color.red, 2f, false);
-            if (Physics.Raycast(ray, out RaycastHit hit, 50.0f))
+            if (Physics.Raycast(ray, out RaycastHit hit, 50.0f) && activeWire != null)
             {
                 Debug.DrawLine(ray.origin, hit.point, Color.green, 2f);
-                if (activeWire != null)
+                // if the space is empty, place a wire
+                WireController activeWireController = activeWire.GetComponent<WireController>();
+                if (hit.transform.name == "EmptySpace(Clone)" && hit.transform.childCount == 0)
                 {
-                    // if the space is empty, place a wire
-                    WireController activeWireController = activeWire.GetComponent<WireController>();
-                    if (hit.transform.name == "EmptySpace(Clone)" && hit.transform.childCount == 0)
-                    {
-                        PlaceWire(hit.transform.gameObject, activeWire);
-                    }
-                    // if the space is a screw, check if the wire matches the screw
-                    else if (hit.transform.name == "Screw(Clone)")
-                    {
-                        // if the wire and screw match, complete the path
-                        if (hit.transform.GetComponent<ScrewController>().MatchesWire(activeWireController))
-                        {
-                            ScrewController screw = hit.transform.GetComponent<ScrewController>();
-                            PlaceWire(board[screw.GetCoordinates()[0], screw.GetCoordinates()[1]], activeWire);
-                            activeWireController.Completepath();
-                            
-
-                            // check if this was the last wire
-                            pathsCompleted++;
-                            if (pathsCompleted == wires.Length)
-                            {
-                                gameOver = true;
-                                completeButton.SetActive(true);
-                            }
-                        }
-                        // if the wire and screw do not match, erase the path
-                        else
-                        {
-                            activeWireController.ErasePath();
-                        }
-                        activeWire = null;
-                    }
+                    PlaceWire(hit.transform.gameObject, activeWire);
                 }
+                // if the space is a screw, check if the wire matches the screw
+                else if (hit.transform.name == "Screw(Clone)")
+                {
+                    // if the wire and screw match, complete the path
+                    if (hit.transform.GetComponent<ScrewController>().MatchesWire(activeWireController))
+                    {
+                        ScrewController screw = hit.transform.GetComponent<ScrewController>();
+                        PlaceWire(board[screw.GetCoordinates()[0], screw.GetCoordinates()[1]], activeWire);
+                        activeWireController.Completepath();
+
+
+                        // check if this was the last wire
+                        pathsCompleted++;
+                        if (pathsCompleted == wires.Length)
+                        {
+                            gameOver = true;
+                            completeButton.SetActive(true);
+                        }
+                    }
+                    // if the wire and screw do not match, erase the path
+                    else
+                    {
+                        activeWireController.ErasePath();
+                    }
+                    activeWire = null;
+                }
+
+                // if the space is a wire that is not the same color, erase the path
+                else if (hit.transform.name == "Wire(Clone)(Clone)" && (hit.transform.gameObject == activeWireController.GetLastWire()) == false)
+                {
+                    activeWireController.ErasePath();
+                    activeWire = null;
+                }
+
 
             }
         }
@@ -185,7 +189,7 @@ public class WireGameManager : MonoBehaviour
 
     private void StartGame()
     {
-        Shuffle<Vector3>(screwCoordinates);
+        Shuffle<int[]>(screwCoordinates);
         Shuffle<Vector3>(wireCoordinates);
 
 
@@ -194,9 +198,10 @@ public class WireGameManager : MonoBehaviour
         foreach (string color in screwColors)
         {
             // add screw1 to the board
-            int row = (int)(((screwCoordinates[index].y - transform.position.y) / spacing) + boardSize / 2);
-            int column = (int)(((screwCoordinates[index].x - transform.position.x) / spacing) + boardSize / 2);
-            board[row, column] = Instantiate(screw, screwCoordinates[index], screw.transform.rotation, GetComponent<Transform>());
+            int row = screwCoordinates[index][0];
+            int column = screwCoordinates[index][1];
+            Vector3 coordinates = new Vector3((column - boardSize / 2) * spacing, (row - boardSize / 2) * spacing, offset) + transform.position;
+            board[row, column] = Instantiate(screw, coordinates, screw.transform.rotation, GetComponent<Transform>());
             ScrewController screw1 = board[row, column].GetComponent<ScrewController>();
             screw1.SetColor(color);
             screw1.transform.localScale = new Vector3(cellSize, cellSize, cellSize);
@@ -205,9 +210,10 @@ public class WireGameManager : MonoBehaviour
 
 
             // add screw2 to the board
-            row = (int)(((screwCoordinates[index].y - transform.position.y) / spacing) + boardSize / 2);
-            column = (int)(((screwCoordinates[index].x - transform.position.x) / spacing) + boardSize / 2);
-            board[row, column] = Instantiate(screw, screwCoordinates[index], screw.transform.rotation, GetComponent<Transform>());
+            row = screwCoordinates[index][0];
+            column = screwCoordinates[index][1];
+            coordinates = new Vector3((column - boardSize / 2) * spacing, (row - boardSize / 2) * spacing, offset) + transform.position;
+            board[row, column] = Instantiate(screw, coordinates, screw.transform.rotation, GetComponent<Transform>());
             ScrewController screw2 = board[row, column].GetComponent<ScrewController>();
             screw2.SetColor(color);
             screw2.transform.localScale = new Vector3(cellSize, cellSize, cellSize);
@@ -239,7 +245,7 @@ public class WireGameManager : MonoBehaviour
                 GameObject temp = Instantiate(emptySpace, new Vector3((col - boardSize / 2) * spacing, (row - boardSize / 2) * spacing, offset) + transform.position, new Quaternion(0, 0, 0, 0), GetComponent<Transform>());
                 temp.transform.localScale = new Vector3(cellSize, cellSize, cellSize);
                 board[row, col] = temp;
-                board[row, col].AddComponent<BoxCollider>().transform.localScale = new Vector3(spacing, spacing, cellSize);
+                board[row, col].AddComponent<BoxCollider>().transform.localScale = new Vector3(spacing, spacing, spacing / 4);
             }
         }
         Destroy(emptySpace);
@@ -249,7 +255,7 @@ public class WireGameManager : MonoBehaviour
     private void PlaceWire(GameObject cell, GameObject activeWire)
     {
         GameObject wire = Instantiate(activeWire, cell.transform);
-        wire.transform.localScale = new Vector3(1, .5f, .5f);
+        wire.transform.localScale = new Vector3(2, .5f, .5f);
         wire.transform.localPosition = Vector3.zero;
 
         WireController wireController = activeWire.GetComponent<WireController>();
