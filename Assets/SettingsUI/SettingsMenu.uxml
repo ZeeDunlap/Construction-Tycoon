@@ -5,7 +5,7 @@
             <ui:Label text="SETTINGS&#10;" name="SettingsTitle" class="settings-title"/>
             <ui:Label text="AUDIO" name="AudioSectionTitle" class="section-title"/>
             <ui:VisualElement name="MasterVolumeRow" class="setting-row" style="flex-grow: 1;">
-                <ui:Label text="Master Volume" name="MasterVolumeLabel" class="setting-label"/>
+                <ui:Label text="Master Volume" name="MasterVolumeLabel" class="setting-label" style="font-size: 15px;"/>
                 <ui:Slider label="" value="0.8" high-value="1" name="MasterVolumeSlider"/>
             </ui:VisualElement>
             <ui:VisualElement name="MusicVolumeRow" class="setting-row" style="flex-grow: 1;">
@@ -19,6 +19,7 @@
             </ui:VisualElement>
             <ui:Label text="DISPLAY" name="DisplaySectionTitle" class="section-title"/>
             <ui:Toggle label="Fullscreen" name="FullscreenToggle"/>
+            <ui:Button text="BACK" name="BackButton" style="width: 200px; height: 40px; flex-direction: column; margin-top: 20px; justify-content: space-around; align-items: center; align-self: center;"/>
         </ui:VisualElement>
     </ui:VisualElement>
 </ui:UXML>

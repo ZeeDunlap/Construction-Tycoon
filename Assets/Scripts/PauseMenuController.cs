@@ -7,6 +7,7 @@ public class PauseMenuController : MonoBehaviour
     [SerializeField] private GameObject pausePanel;
     [SerializeField] private GameObject pauseHint;
     [SerializeField] private GameObject settingsPanel;
+    [SerializeField] private GameObject settingsMenu;
 
 
     private bool isPaused;
@@ -170,16 +171,16 @@ public class PauseMenuController : MonoBehaviour
         Resume();
     }
 
-    public void OpenSettings()
-    {
-        pausePanel.SetActive(false);
-        settingsPanel.SetActive(true);
-    }
-
     public void CloseSettings()
     {
         settingsPanel.SetActive(false);
         pausePanel.SetActive(true);
+    }
+
+    public void OpenSettings()
+    {
+        pausePanel.SetActive(false);
+        settingsMenu.SetActive(true);
     }
 
 }
