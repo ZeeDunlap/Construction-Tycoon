@@ -7,7 +7,6 @@ public class PauseMenuController : MonoBehaviour
     [SerializeField] private GameObject pausePanel;
     [SerializeField] private GameObject pauseHint;
     [SerializeField] private GameObject settingsPanel;
-    [SerializeField] private GameObject pausePanel;
 
 
     private bool isPaused;

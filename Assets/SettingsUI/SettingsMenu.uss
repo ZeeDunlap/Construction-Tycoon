@@ -36,14 +36,16 @@ VisualElement {
     margin-bottom: 15px;
 }
 
-
-
 #MasterVolumeLabel,
 #MusicVolumeLabel {
     color: rgb(255, 255, 255);
     font-size: 14px;
 }
 
+.setting-label {
+    color: rgb(255, 255, 255);
+    font-size: 14px;
+}
 
 .setting-row {
     flex-direction: row;
@@ -56,3 +58,27 @@ VisualElement {
     flex-grow: 1;
 }
 
+.setting-row {
+    flex-direction: row;
+    align-items: center;
+    width: 100%;
+    min-height: 32px;
+    margin-bottom: 12px;
+}
+
+.setting-label {
+    width: 120px;
+    min-width: 120px;
+    color: rgb(255, 255, 255);
+    font-size: 14px;
+}
+
+.setting-row Slider {
+    flex-grow: 1;
+    flex-shrink: 1;
+    min-width: 0;
+}
+
+#FullscreenToggle .unity-base-field__label {
+    color: rgb(230, 235, 245);
+}
