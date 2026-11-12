@@ -2,23 +2,23 @@
     <Style src="project://database/Assets/SettingsUI/SettingsMenu.uss?fileID=7433441132597879392&amp;guid=90113044a7d6b4ea8b3ee21b21952a52&amp;type=3#SettingsMenu"/>
     <ui:VisualElement name="SettingsRoot" class="settings-root" style="flex-grow: 1;">
         <ui:VisualElement name="SettingsContainer" class="settings-container" style="flex-grow: 0; height: 800px; flex-shrink: 0;">
-            <ui:Label text="SETTINGS&#10;" name="SettingsTitle" class="settings-title"/>
+            <ui:Label text="SETTINGS" name="SettingsTitle" class="settings-title"/>
             <ui:Label text="AUDIO" name="AudioSectionTitle" class="section-title"/>
             <ui:VisualElement name="MasterVolumeRow" class="setting-row" style="flex-grow: 1;">
-                <ui:Label text="Master Volume" name="MasterVolumeLabel" class="setting-label" style="font-size: 15px;"/>
+                <ui:Label text="Master Volume" name="MasterVolumeLabel" class="setting-label" style="font-size: 17px;"/>
                 <ui:Slider label="" value="0.8" high-value="1" name="MasterVolumeSlider"/>
             </ui:VisualElement>
             <ui:VisualElement name="MusicVolumeRow" class="setting-row" style="flex-grow: 1;">
-                <ui:Label text="Music Volume" name="MusicVolumeLabel" class="setting-label"/>
+                <ui:Label text="Music Volume" name="MusicVolumeLabel" class="setting-label" style="font-size: 17px;"/>
                 <ui:Slider label="" value="0.6" high-value="1" name="MusicVolumeSlider"/>
             </ui:VisualElement>
             <ui:Label text="GAMEPLAY" name="GameplaySectionTitle" class="section-title"/>
             <ui:VisualElement name="SensitivityRow" class="setting-row" style="flex-grow: 1;">
-                <ui:Label text="Mouse Sensitivity" name="SensitivityLabel" class="setting-label"/>
+                <ui:Label text="Mouse Sensitivity" name="SensitivityLabel" class="setting-label" style="font-size: 14px;"/>
                 <ui:Slider label="" value="0.55" high-value="2" name="SensitivitySlider" low-value="0.1"/>
             </ui:VisualElement>
             <ui:Label text="DISPLAY" name="DisplaySectionTitle" class="section-title"/>
-            <ui:Toggle label="Fullscreen" name="FullscreenToggle"/>
+            <ui:Toggle label="Fullscreen" name="FullscreenToggle" style="font-size: 16px;"/>
             <ui:Button text="BACK" name="BackButton" style="width: 200px; height: 40px; flex-direction: column; margin-top: 20px; justify-content: space-around; align-items: center; align-self: center;"/>
         </ui:VisualElement>
     </ui:VisualElement>
