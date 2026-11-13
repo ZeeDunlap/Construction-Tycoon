@@ -25,6 +25,7 @@ public class WireGameManager : MonoBehaviour
     private BoxCollider box;
     private Camera _camera;
     private GameObject activeWire;
+    private GameManager _gameManager;
 
     void OnEnable()
     {
@@ -34,6 +35,10 @@ public class WireGameManager : MonoBehaviour
     private void Start()
     {
         _camera = GameObject.FindWithTag("MinigameCamera").GetComponent<Camera>();
+        if (!test)
+        {
+            _gameManager = GameObject.Find("GameManager").GetComponent<GameManager>();
+        }
         box = GetComponent<BoxCollider>();
 
         float boxSize = Mathf.Min(box.size.x, box.size.y);
@@ -67,7 +72,7 @@ public class WireGameManager : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (!test && !GameManager.instance.IsInPipeGame() || gameOver) return;
+        if (!test && !_gameManager.IsInPipeGame() || gameOver) return;
 
         if (Mouse.current.leftButton.wasPressedThisFrame)
         {

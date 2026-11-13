@@ -16,12 +16,9 @@ public class PipeController : MonoBehaviour
     
     private Canvas canvas;
     private Camera _camera;
-<<<<<<<< HEAD:Assets/Scripts/Minigame Scripts/PipeController.cs
     private bool test;
     private bool gameOver = false;
-========
     private GameManager _gameManager;
->>>>>>>> main:Assets/Scripts/PipeGame/PipeController.cs
 
     // attributes that are used to check if a path from start to end has been created
     public int[] coordinates = new int[2];
@@ -33,12 +30,11 @@ public class PipeController : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-<<<<<<<< HEAD:Assets/Scripts/Minigame Scripts/PipeController.cs
         plumbingGameManager = gameObject.GetComponentInParent<PlumbingGameManager>();
-========
-        boardManager = gameObject.GetComponentInParent<BoardManager>();
-        _gameManager = GameObject.Find("GameManager").GetComponent<GameManager>();
->>>>>>>> main:Assets/Scripts/PipeGame/PipeController.cs
+        if (!test)
+        {
+            _gameManager = GameObject.Find("GameManager").GetComponent<GameManager>();
+        }
         _camera = GameObject.FindWithTag("MinigameCamera").GetComponent<Camera>();
         // scale the size of the pipes based on the size of the UI
         // canvas = GetComponentInParent<Canvas>();
@@ -89,19 +85,14 @@ public class PipeController : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-<<<<<<<< HEAD:Assets/Scripts/Minigame Scripts/PipeController.cs
-        if (!test && !GameManager.instance.IsInPipeGame()) return;
+        if (!test && !_gameManager.IsInPipeGame()) return;
         if (Mouse.current.leftButton.wasPressedThisFrame && !gameOver)
-========
-        if (!_gameManager.IsInPipeGame()) return;
-        if (Mouse.current.leftButton.wasPressedThisFrame)
->>>>>>>> main:Assets/Scripts/PipeGame/PipeController.cs
         {
             Ray ray = _camera.ScreenPointToRay(Mouse.current.position.ReadValue());
             Debug.DrawRay(ray.origin, ray.direction * 100f, Color.red, 2f, false);
             if (Physics.Raycast(ray, out RaycastHit hit, 50.0f))
             {
-                Debug.Log($"Hit: {hit.transform.name}");
+                //Debug.Log($"Hit: {hit.transform.name}");
                 Debug.DrawLine(ray.origin, hit.point, Color.green, 2f);
                 // If ray hit this target, rotate it
                 if (hit.transform == transform)
@@ -110,7 +101,7 @@ public class PipeController : MonoBehaviour
                     // check if a path has been completed
                     if (plumbingGameManager.TraverseTree())
                     {
-                        Debug.Log("Path Complete");
+                        //Debug.Log("Path Complete");
                     }
                 }
             }
