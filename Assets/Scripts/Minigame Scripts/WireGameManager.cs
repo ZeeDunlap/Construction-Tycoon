@@ -228,17 +228,6 @@ public class WireGameManager : MonoBehaviour
 
         }
 
-        index = 0;
-        for (int j = 0; j < obstacles.Length; j++)
-        {
-            int row = screwCoordinates[coordinateIndex][0];
-            int column = screwCoordinates[coordinateIndex][1];
-            Vector3 coordinates = new Vector3((column - boardSize / 2) * spacing, (row - boardSize / 2) * spacing, offset) + transform.position;
-            obstacles[index] = Instantiate(obstacle, coordinates, obstacle.transform.rotation, GetComponent<Transform>());
-            obstacles[index++].transform.localScale = new Vector3(cellSize * 1.5f, cellSize * 1.5f, cellSize * 1.5f);
-            coordinateIndex++;
-        }
-
         // place the wires
         index = 0;
         foreach (string color in wireColors)
@@ -247,6 +236,38 @@ public class WireGameManager : MonoBehaviour
             wire1.SetColor(color);
             wire1.transform.localScale = new Vector3(cellSize, cellSize, cellSize);
             wires[index++] = wire1;
+        }
+
+
+        // place three obstacles
+        index = 0;
+        for (int j = 0; j < obstacles.Length; j++)
+        {
+            // prevent obstacles from spawning in front of a wire terminal
+            bool again = true;
+            while (again)
+            {
+                foreach (WireController wire in wires)
+                {
+                    if (wire.transform.position.y == (screwCoordinates[coordinateIndex][0] - boardSize / 2) * spacing &&
+                        (screwCoordinates[coordinateIndex][1] == 0 || screwCoordinates[coordinateIndex][1] == boardSize - 1))
+                    {
+                        coordinateIndex++;
+                        again = true;
+                        break;
+                    }
+                    else
+                    {
+                        again = false;
+                    }
+                }
+            }
+            int row = screwCoordinates[coordinateIndex][0];
+            int column = screwCoordinates[coordinateIndex][1];
+            Vector3 coordinates = new Vector3((column - boardSize / 2) * spacing, (row - boardSize / 2) * spacing, offset) + transform.position;
+            obstacles[index] = Instantiate(obstacle, coordinates, obstacle.transform.rotation, GetComponent<Transform>());
+            obstacles[index++].transform.localScale = new Vector3(cellSize * 1.5f, cellSize * 1.5f, cellSize * 1.5f);
+            coordinateIndex++;
         }
 
         // fill the empty spaces in the board with empty objects
@@ -313,6 +334,11 @@ public class WireGameManager : MonoBehaviour
 
 
         wireController.AddToPath(wire);
+    }
+
+    private bool IsSolavable()
+    {
+        return true;
     }
 
     public void Shuffle<T>(IList<T> list)

@@ -191,6 +191,7 @@ MonoBehaviour:
   screw: {fileID: 8350016983728081489, guid: a7d359c530566e74fa80bb13f6d54bfb, type: 3}
   wire: {fileID: 3501228831033835121, guid: ecd7ede0c41dd774cabfc3ee60d63742, type: 3}
   completeButton: {fileID: 1501168286}
+  obstacle: {fileID: 1331736683684402759, guid: fb994304b050569448827e541d28a5ac, type: 3}
 --- !u!1 &281931139
 GameObject:
   m_ObjectHideFlags: 0
