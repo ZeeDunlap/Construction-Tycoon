@@ -30,11 +30,11 @@ public class HUDController : MonoBehaviour
 
     public void UpdateObjective()
     {
-        objectiveText.text =
+        /*objectiveText.text =
             "CURRENT OBJECTIVE\n\n" +
             "Build a Foundation\n\n" +
             "Construct the foundation for the new warehouse.\n\n" +
-            "Progress: 0/1";
+            "Progress: 0/1";*/
     }
 
     public void UpdateCurrency()

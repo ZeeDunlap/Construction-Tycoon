@@ -12,10 +12,13 @@ public class PlayerController : MonoBehaviour
     private float _horizontalInput, _verticalInput;
 
     private Vector3 _rotation;
+    private float _pitch;
+    private float _yaw; 
     
     private PlayerInput _input;
     private CharacterController _controller;
     private Animator _animator;
+    private GameManager _gameManager;
     
     private readonly string LAYOUT_KEYBOARD = "Keyboard&Mouse";
     private readonly string LAYOUT_CONTROLLER = "Gamepad";
@@ -24,6 +27,7 @@ public class PlayerController : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        _gameManager = GameObject.Find("GameManager").GetComponent<GameManager>();
         _controller = gameObject.GetComponent<CharacterController>();
         _animator = gameObject.GetComponentInChildren<Animator>();
         _input = gameObject.GetComponent<PlayerInput>();
@@ -37,11 +41,14 @@ public class PlayerController : MonoBehaviour
         if (Time.timeScale == 0f)
             return;
         // transform.rotation = _input.camera.transform.rotation
-        if(!GameManager.instance.IsPlayerControllable()) return;
+        if(!_gameManager.IsPlayerControllable()) return;
         _animator.SetBool("IsGrounded", _controller.isGrounded);
-        var lookRotation = _rotation + _input.camera.transform.rotation.eulerAngles;
         // lookRotation.x = Mathf.Clamp(lookRotation.x, -90f, 90f);
         // _input.camera.transform.Rotate(_rotation);
+    }
+
+    void FixedUpdate()
+    {
         ExecuteMovements();
     }
 
@@ -52,8 +59,24 @@ public class PlayerController : MonoBehaviour
         _controller.Move(new Vector3(turning.x + forward.x , _controller.isGrounded ? 0.0f : -32.0f, 
             forward.z + turning.z) * Time.deltaTime);
         
-        _input.camera.transform.Rotate(new Vector3(_rotation.x, 0f, 0f));
-        gameObject.transform.Rotate(new Vector3(0, _rotation.y , 0));
+        _input.camera.transform.localRotation =
+            Quaternion.Euler(_pitch, 0f, 0f);
+        
+        Quaternion targetBodyRotation = Quaternion.Euler(0f, _yaw, 0f);
+        transform.rotation = Quaternion.Slerp(
+            transform.rotation,
+            targetBodyRotation,
+            20f * Time.deltaTime
+        );
+
+        Quaternion targetCameraRotation = Quaternion.Euler(_pitch, 0f, 0f);
+        _input.camera.transform.localRotation = Quaternion.Slerp(
+            _input.camera.transform.localRotation,
+            targetCameraRotation,
+            20f * Time.deltaTime
+        );
+        
+        // gameObject.transform.Rotate(new Vector3(0, _rotation.y , 0));
     }
 
     public void OnMove(InputAction.CallbackContext ctx)
@@ -99,17 +122,23 @@ public class PlayerController : MonoBehaviour
         // X is the value that determines Left and right (+1 = Left, -1 = Right)
         _rotation = new Vector3();
         // _controller.transform.Rotate(new Vector3(0f, direction.x,0f));
-        var upDownRotation = -direction.y;
+        var upDownRotation = direction.y;
         var leftRightRotation = direction.x;
-        // Only apply y value to camera since the player will otherwise fall over
-        // Debug.Log("Controller is: " + layout);
-        if (layout == LAYOUT_CONTROLLER)
+
+        /*if (layout == LAYOUT_CONTROLLER)
         {
             _rotation = new Vector3(upDownRotation, leftRightRotation, 0f);
         } else if (layout == LAYOUT_KEYBOARD)
         {
-            _rotation = new Vector3(upDownRotation*mouseSensitivity, leftRightRotation*mouseSensitivity, 0f);
-        }
+            _rotation = new Vector3(upDownRotation, leftRightRotation, 0f);
+        }*/
+        _rotation.y = leftRightRotation;
+        
+        _yaw += leftRightRotation;
+        _pitch -= upDownRotation;
+        _pitch = Mathf.Clamp(_pitch, -60, 60);
+        // Only apply y value to camera since the player will otherwise fall over
+        // Debug.Log("Controller is: " + layout);
         
         //Player should not be allowed to rotate their camera 360 degrees up and down
         // Debug.Log("Rotation is: " + _input.camera.transform.rotation.eulerAngles);

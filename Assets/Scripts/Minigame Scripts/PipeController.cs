@@ -16,8 +16,12 @@ public class PipeController : MonoBehaviour
     
     private Canvas canvas;
     private Camera _camera;
+<<<<<<<< HEAD:Assets/Scripts/Minigame Scripts/PipeController.cs
     private bool test;
     private bool gameOver = false;
+========
+    private GameManager _gameManager;
+>>>>>>>> main:Assets/Scripts/PipeGame/PipeController.cs
 
     // attributes that are used to check if a path from start to end has been created
     public int[] coordinates = new int[2];
@@ -29,7 +33,12 @@ public class PipeController : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+<<<<<<<< HEAD:Assets/Scripts/Minigame Scripts/PipeController.cs
         plumbingGameManager = gameObject.GetComponentInParent<PlumbingGameManager>();
+========
+        boardManager = gameObject.GetComponentInParent<BoardManager>();
+        _gameManager = GameObject.Find("GameManager").GetComponent<GameManager>();
+>>>>>>>> main:Assets/Scripts/PipeGame/PipeController.cs
         _camera = GameObject.FindWithTag("MinigameCamera").GetComponent<Camera>();
         // scale the size of the pipes based on the size of the UI
         // canvas = GetComponentInParent<Canvas>();
@@ -80,8 +89,13 @@ public class PipeController : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+<<<<<<<< HEAD:Assets/Scripts/Minigame Scripts/PipeController.cs
         if (!test && !GameManager.instance.IsInPipeGame()) return;
         if (Mouse.current.leftButton.wasPressedThisFrame && !gameOver)
+========
+        if (!_gameManager.IsInPipeGame()) return;
+        if (Mouse.current.leftButton.wasPressedThisFrame)
+>>>>>>>> main:Assets/Scripts/PipeGame/PipeController.cs
         {
             Ray ray = _camera.ScreenPointToRay(Mouse.current.position.ReadValue());
             Debug.DrawRay(ray.origin, ray.direction * 100f, Color.red, 2f, false);
@@ -105,7 +119,7 @@ public class PipeController : MonoBehaviour
 
     private void RotatePipe()
     {
-        Debug.Log("Rotating Pipe");
+        // Debug.Log("Rotating Pipe");
         transform.Rotate(Vector3.back, 90f);
         // change the directions that water can flow to match the rotation
         bool tmp = outlets[0];
