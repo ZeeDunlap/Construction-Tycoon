@@ -47,6 +47,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e2be61b1d991635488ec95192dfe005f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PipeController
+  start: 0
+  end: 0
+  coordinates: 0000000000000000i
+  isTraversed: 0
+  parent: {fileID: 0}
+  startNode: {fileID: 0}
+  boardManager: {fileID: 0}
 --- !u!65 &5036025430817572580
 BoxCollider:
   m_ObjectHideFlags: 0

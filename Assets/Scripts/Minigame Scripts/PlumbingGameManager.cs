@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using Random = UnityEngine.Random;
 
-public class BoardManager : MonoBehaviour
+public class PlumbingGameManager : MonoBehaviour
 {
     private const int UP = 0, RIGHT = 1, DOWN = 2, LEFT = 3;
     
@@ -16,7 +16,7 @@ public class BoardManager : MonoBehaviour
     private BoxCollider box;
     public GameObject completeButton;
     public List<GameObject> pipes;
-    public GameObject center;
+    public bool test;
     public int offset = 5;
     public float spacing = 2f;
 
@@ -39,7 +39,21 @@ public class BoardManager : MonoBehaviour
     {
         int row = pipe.coordinates[0];
         int column = pipe.coordinates[1];
-        
+
+        // if this pipe has an outlet on the top, check the pipe to the top
+        if (pipe.GetOutlet(UP) && row + 1 < boardSize)
+        {
+            PipeController topPipe = board[row + 1, column].GetComponent<PipeController>();
+            // check if the pipe to the top has already been traversed
+            // and if it has an outlet on the bottom
+            if (!topPipe.isTraversed && topPipe.GetOutlet(DOWN))
+            {
+                //pipes are inserted into the front of the frontier to create a first in last out list
+                topPipe.SetParent(pipe);
+                frontier.Insert(0, topPipe);
+            }
+        }
+
         // if this pipe has an outlet on the right, check the pipe to the right
         if (pipe.GetOutlet(RIGHT) && column + 1 < boardSize)
         {
@@ -49,7 +63,7 @@ public class BoardManager : MonoBehaviour
             if (!rightPipe.isTraversed && rightPipe.GetOutlet(LEFT))
             {
                 //pipes are inserted into the front of the frontier to create a first in last out list
-                rightPipe.parent = pipe;
+                rightPipe.SetParent(pipe);
                 frontier.Insert(0, rightPipe);
             }
         }
@@ -63,7 +77,7 @@ public class BoardManager : MonoBehaviour
             if (!bottomPipe.isTraversed && bottomPipe.GetOutlet(UP))
             {
                 //pipes are inserted into the front of the frontier to create a first in last out list
-                bottomPipe.parent = pipe;
+                bottomPipe.SetParent(pipe);
                 frontier.Insert(0, bottomPipe);
             }
         }
@@ -77,22 +91,8 @@ public class BoardManager : MonoBehaviour
             if (!leftPipe.isTraversed && leftPipe.GetOutlet(RIGHT))
             {
                 //pipes are inserted into the front of the frontier to create a first in last out list
-                leftPipe.parent = pipe;
+                leftPipe.SetParent(pipe);
                 frontier.Insert(0, leftPipe);
-            }
-        }
-
-        // if this pipe has an outlet on the top, check the pipe to the top
-        if (pipe.GetOutlet(UP) && row + 1 < boardSize)
-        {
-            PipeController topPipe = board[row + 1, column].GetComponent<PipeController>();
-            // check if the pipe to the top has already been traversed
-            // and if it has an outlet on the bottom
-            if (!topPipe.isTraversed && topPipe.GetOutlet(DOWN))
-            {
-                //pipes are inserted into the front of the frontier to create a first in last out list
-                topPipe.parent = pipe;
-                frontier.Insert(0, topPipe);
             }
         }
 
@@ -101,6 +101,7 @@ public class BoardManager : MonoBehaviour
 
     public bool TraverseTree(PipeController pipe)
     {
+        PipeController endController = endPipe.GetComponent<PipeController>();
         // mark the pipe as traversed
         pipe.isTraversed = true;
 
@@ -114,10 +115,12 @@ public class BoardManager : MonoBehaviour
         ExploreFrontier(pipe);
 
         // check if this pipe is next to the goal
-        if (pipe.GetOutlet(RIGHT) && pipe.coordinates[1] == boardSize - 1 &&
-            pipe.coordinates[0] == endPipe.GetComponent<PipeController>().coordinates[0])
+        if (pipe.GetOutlet(LEFT) && pipe.coordinates[1] == 0 &&
+            pipe.coordinates[0] == endController.coordinates[0])
         {
             completeButton.SetActive(true);
+            endController.SetParent(pipe);
+            StartCoroutine(PipeController.ChangeColor(endController));
             return true;
         }
         // check if there are pipes in the frontier
@@ -127,6 +130,10 @@ public class BoardManager : MonoBehaviour
             // recursively call TraverseTree() until you reach a dead end
             if (TraverseTree(frontier[0]))
             {
+                foreach (GameObject node in board)
+                {
+                    node.GetComponent<PipeController>().GameOver();
+                }
                 return true;
             }
         }
@@ -135,6 +142,13 @@ public class BoardManager : MonoBehaviour
 
         pipe.isTraversed = false;
         return false;
+    }
+
+    // overload for TraverseTree() which allows the pipes to call the function
+    // without having a reference to the start pipe
+    public bool TraverseTree()
+    {
+        return TraverseTree(startPipe.GetComponent<PipeController>());
     }
 
     public void RestartGame()
@@ -155,29 +169,29 @@ public class BoardManager : MonoBehaviour
     {
         frontier = new List<PipeController>();
         
-        // put the start at a random location on the left
+        // put the start at a random location on the right
         int randRow = Random.Range(0, boardSize);
         startPipe = Instantiate(pipes[pipes.Count - 1],
-            new Vector3((-boardSize - 2)/2f * spacing, (randRow - boardSize / 2f) * spacing, offset) + center.transform.position,
-            Quaternion.Euler(0, 0, 90), GetComponent<Transform>());
+            new Vector3((boardSize)/2f * spacing, (randRow - boardSize / 2f) * spacing, offset) + transform.position,
+            Quaternion.Euler(0, 0, -90), GetComponent<Transform>());
         PipeController startPipeController = startPipe.GetComponent<PipeController>();
-        startPipeController.start = true;
+        startPipeController.setTest(test);
         startPipeController.SetScale(cellSize);
         startPipeController.coordinates[0] = randRow;
-        startPipeController.coordinates[1] = -1;
-        startPipeController.setOutlets(new bool[] { false, true, false, false });
+        startPipeController.coordinates[1] = boardSize;
+        startPipeController.setOutlets(new bool[] { false, false, false, true });
 
-        // put the end at a random location on the right
+        // put the end at a random location on the left
         randRow = Random.Range(0, boardSize);
         endPipe = Instantiate(pipes[pipes.Count - 1],
-            new Vector3((boardSize + 1) / 2f * spacing, (randRow - boardSize / 2f) * spacing, offset) + center.transform.position,
-            Quaternion.Euler(0, 0, -90), GetComponent<Transform>());
+            new Vector3(((-boardSize - 2)) / 2f * spacing, (randRow - boardSize / 2f) * spacing, offset) + transform.position,
+            Quaternion.Euler(0, 0, 90), GetComponent<Transform>());
         PipeController endPipeController = endPipe.GetComponent<PipeController>();
-        endPipeController.end = true;
+        endPipeController.setTest(test);
         endPipeController.SetScale(cellSize);
         endPipeController.coordinates[0] = randRow;
-        endPipeController.coordinates[1] = boardSize;
-        endPipeController.setOutlets(new bool[] { false, false, false, true });
+        endPipeController.coordinates[1] = -1;
+        endPipeController.setOutlets(new bool[] { false, true, false, false });
         
         // fill the board with random pipes
         GameObject pipe;
@@ -187,11 +201,11 @@ public class BoardManager : MonoBehaviour
             {
                 Vector3 coordinates = new Vector3((column - boardSize / 2f) * spacing, (row - boardSize / 2f) * spacing, offset);
                 pipe = Instantiate(pipes[Random.Range(0, pipes.Count - 1)],
-                    coordinates + center.transform.position,
+                    coordinates + transform.position,
                     Quaternion.identity, GetComponent<Transform>());
                 PipeController pipeController = pipe.GetComponent<PipeController>();
+                pipeController.setTest(test);
                 pipeController.SetScale(cellSize);
-                pipeController.startNode = startPipe.GetComponent<PipeController>();
                 pipeController.coordinates[0] = row;
                 pipeController.coordinates[1] = column;
                 board[row, column] = pipe;

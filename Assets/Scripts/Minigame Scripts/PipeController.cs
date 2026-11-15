@@ -1,3 +1,5 @@
+using GLTF.Schema;
+using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.Serialization;
@@ -14,23 +16,25 @@ public class PipeController : MonoBehaviour
     
     private Canvas canvas;
     private Camera _camera;
+    private bool test;
+    private bool gameOver = false;
     private GameManager _gameManager;
 
     // attributes that are used to check if a path from start to end has been created
-    public bool start;
-    public bool end;
     public int[] coordinates = new int[2];
     public bool isTraversed = false;
     
-    public PipeController parent;
-    public PipeController startNode;
-    public BoardManager boardManager;
+    private PipeController parent;
+    private PlumbingGameManager plumbingGameManager;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        boardManager = gameObject.GetComponentInParent<BoardManager>();
-        _gameManager = GameObject.Find("GameManager").GetComponent<GameManager>();
+        plumbingGameManager = gameObject.GetComponentInParent<PlumbingGameManager>();
+        if (!test)
+        {
+            _gameManager = GameObject.Find("GameManager").GetComponent<GameManager>();
+        }
         _camera = GameObject.FindWithTag("MinigameCamera").GetComponent<Camera>();
         // scale the size of the pipes based on the size of the UI
         // canvas = GetComponentInParent<Canvas>();
@@ -81,23 +85,23 @@ public class PipeController : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (!_gameManager.IsInPipeGame()) return;
-        if (Mouse.current.leftButton.wasPressedThisFrame)
+        if (!test && !_gameManager.IsInPipeGame()) return;
+        if (Mouse.current.leftButton.wasPressedThisFrame && !gameOver)
         {
             Ray ray = _camera.ScreenPointToRay(Mouse.current.position.ReadValue());
             Debug.DrawRay(ray.origin, ray.direction * 100f, Color.red, 2f, false);
             if (Physics.Raycast(ray, out RaycastHit hit, 50.0f))
             {
-                Debug.Log($"Hit: {hit.transform.name}");
+                //Debug.Log($"Hit: {hit.transform.name}");
                 Debug.DrawLine(ray.origin, hit.point, Color.green, 2f);
                 // If ray hit this target, rotate it
                 if (hit.transform == transform)
                 {
                     RotatePipe();
                     // check if a path has been completed
-                    if (boardManager.TraverseTree(startNode))
+                    if (plumbingGameManager.TraverseTree())
                     {
-                        Debug.Log("Path Complete");
+                        //Debug.Log("Path Complete");
                     }
                 }
             }
@@ -116,6 +120,21 @@ public class PipeController : MonoBehaviour
         outlets[1] = tmp;
     }
 
+    // change the color of the pipe to signify that water is flowing through
+    public static IEnumerator ChangeColor(PipeController pipe)
+    {
+        yield return new WaitForSeconds(0.5f);
+        foreach(Transform child in pipe.transform)
+        {
+            child.GetComponent<Renderer>().material.color = Color.darkTurquoise;
+        }
+        // recursively call this function until the path from end to beginning is colored
+        if (pipe.parent != null)
+        {
+            pipe.StartCoroutine(ChangeColor(pipe.parent));
+        }
+    }
+
     public void setOutlets(bool[] outlets)
     {
         this.outlets = outlets;
@@ -129,5 +148,18 @@ public class PipeController : MonoBehaviour
     {
         // Debug.Log(string.Format("In Pipe changing scale: {0:F}", scale));
         transform.localScale = new Vector3(scale, scale, scale);
+    }
+
+    public void GameOver()
+    {
+        this.gameOver = true;
+    }
+    public void setTest(bool test)
+    {
+        this.test = test;
+    }
+    public void SetParent(PipeController parent)
+    {
+        this.parent = parent;
     }
 }
