@@ -305,7 +305,7 @@ public class WireGameManager : MonoBehaviour
 
         // check which direction the wire should face
         // and offset it so that it goes from the center of one cell to the center of the next cell
-        if (Mathf.Abs(wire.transform.position.x - wireController.GetLastWire().transform.position.x) > spacing)
+        if (Mathf.Abs(wire.transform.position.x - wireController.GetLastWire().transform.position.x) >= spacing)
         {
             if (wire.transform.position.x < wireController.GetLastWire().transform.position.x)
             {
