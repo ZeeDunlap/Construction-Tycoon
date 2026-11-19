@@ -6,6 +6,7 @@ public class WireController : MonoBehaviour
     private string color;
     private bool pathComplete;
     private List<GameObject> path = new List<GameObject>();
+    private List<int[,]> possiblePaths = new List<int[,]>();
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -48,7 +49,15 @@ public class WireController : MonoBehaviour
             return path[path.Count - 1];
         }
     }
+    public List<int[,]> GetPossiblePaths()
+    {
+        return possiblePaths;
+    }
 
+    public void AddPossiblePath(int[,] path)
+    {
+        possiblePaths.Add(path);
+    }
     public void AddToPath(GameObject gameObject)
     {
         path.Add(gameObject);
