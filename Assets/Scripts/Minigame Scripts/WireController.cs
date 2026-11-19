@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
+using static UnityEngine.Audio.ProcessorInstance;
 
 public class WireController : MonoBehaviour
 {
@@ -23,16 +24,28 @@ public class WireController : MonoBehaviour
     public void SetColor(string color)
     {
         this.color = color;
-        if (color == "black")
+
+        // if the color is copper, the wire does no need to be changed
+        if (color == "copper")
         {
-            GetComponent<Renderer>().material.color = Color.black;
-            GetComponent<Renderer>().material.SetFloat("_Smoothness", 0);
+            return;
         }
-        else if (color == "white")
+
+        // set c to black by default
+        Color c = Color.black;
+
+        // if the color is white, set c to white
+        if (color == "white")
         {
-            GetComponent<Renderer>().material.color = Color.white;
-            GetComponent<Renderer>().material.SetFloat("_Smoothness", 0);
+            c = Color.white;
         }
+
+        foreach (Transform child in GetComponent<WireController>().transform)
+        {
+            child.GetComponent<Renderer>().material.color = c;
+            child.GetComponent<Renderer>().material.SetFloat("_Smoothness", 0);
+        }
+
     }
     public string GetColor()
     {
