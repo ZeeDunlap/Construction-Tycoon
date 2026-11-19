@@ -12,6 +12,8 @@ public class GameManager : MonoBehaviour
 
     private GameObject _pauseMenu;
     private GameObject _Hud;
+    private GameObject _moneyHud;
+    private GameObject _experienceHud;
     
     private bool _playerActive = true;
     private bool _isPaused = false;
@@ -23,12 +25,32 @@ public class GameManager : MonoBehaviour
     {
         _pauseMenu = GameObject.Find("PauseMenu");
         _Hud = GameObject.Find("HUD");
+        
         _pauseMenu.SetActive(false);
+        _Hud.SetActive(false);
         inputActionAsset.FindAction("Pause").performed += OnPause;
         DisablePlayerControl();
     }
 
+    public void StartGame()
+    {
+        // Loading Screen
+        
+        // Check if there is a active save
+        
+        // if there is load it
+        
+        // else create a new save and use it
+        EnablePlayerControl();
+        _Hud.SetActive(true);
+    }
+
     private void OnPause(InputAction.CallbackContext obj)
+    {
+        PauseGame();
+    }
+
+    public void PauseGame()
     {
         _isPaused = !_isPaused;
         if(_isPaused)
