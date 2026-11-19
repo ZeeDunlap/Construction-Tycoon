@@ -3,9 +3,9 @@
     <ui:VisualElement style="flex-grow: 1;">
         <ui:Label text="Construction&#10;Tycoon" style="font-size: 64px; -unity-font-style: bold; padding-top: 188px; padding-bottom: 153px; padding-left: 25px;"/>
         <ui:GroupBox style="width: 306px; left: 25px;">
-            <ui:Button text="Start New" class="menu-button" style="width: 280px; align-items: stretch; -unity-font-style: bold; -unity-text-align: middle-center;"/>
-            <ui:Button text="Settings" class="menu-button" style="width: 280px; -unity-font-style: bold;"/>
-            <ui:Button text="Quit" enable-rich-text="true" class="menu-button" style="width: 280px; -unity-font-style: bold;"/>
+            <ui:Button text="Start New" data-source-type="MainMenuController, Assembly-CSharp" name="PlayGameButton" class="menu-button" style="width: 280px; align-items: stretch; -unity-font-style: bold; -unity-text-align: middle-center;"/>
+            <ui:Button text="Settings" name="SettingsButton" class="menu-button" style="width: 280px; -unity-font-style: bold;"/>
+            <ui:Button text="Quit" enable-rich-text="true" name="QuitButton" class="menu-button" style="width: 280px; -unity-font-style: bold;"/>
         </ui:GroupBox>
     </ui:VisualElement>
 </ui:UXML>

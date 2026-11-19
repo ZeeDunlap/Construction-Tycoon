@@ -5,9 +5,9 @@
         <ui:GroupBox style="justify-content: center; align-items: center; align-self: center; align-content: center; width: 100%; height: 87%;">
             <ui:GroupBox style="align-self: center; align-items: stretch; justify-content: flex-start; align-content: center; width: 250px; height: 277px;">
                 <ui:GroupBox style="justify-content: center; width: auto; height: 250px;">
-                    <ui:Button text="Resume" class="option-button"/>
-                    <ui:Button text="Settings" class="option-button" style="font-size: 24px;"/>
-                    <ui:Button text="Quit" selectable="false" class="option-button" style="font-size: 24px;"/>
+                    <ui:Button text="Resume" name="ResumeButton" class="option-button"/>
+                    <ui:Button text="Settings" name="SettingsButton" class="option-button" style="font-size: 24px;"/>
+                    <ui:Button text="Quit" selectable="false" name="QuitButton" class="option-button" style="font-size: 24px;"/>
                 </ui:GroupBox>
             </ui:GroupBox>
         </ui:GroupBox>
