@@ -1,11 +1,13 @@
 using System.Collections.Generic;
 using UnityEngine;
+using static UnityEngine.Audio.ProcessorInstance;
 
 public class WireController : MonoBehaviour
 {
     private string color;
     private bool pathComplete;
     private List<GameObject> path = new List<GameObject>();
+    private List<int[,]> possiblePaths = new List<int[,]>();
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -22,16 +24,28 @@ public class WireController : MonoBehaviour
     public void SetColor(string color)
     {
         this.color = color;
-        if (color == "black")
+
+        // if the color is copper, the wire does no need to be changed
+        if (color == "copper")
         {
-            GetComponent<Renderer>().material.color = Color.black;
-            GetComponent<Renderer>().material.SetFloat("_Smoothness", 0);
+            return;
         }
-        else if (color == "white")
+
+        // set c to black by default
+        Color c = Color.black;
+
+        // if the color is white, set c to white
+        if (color == "white")
         {
-            GetComponent<Renderer>().material.color = Color.white;
-            GetComponent<Renderer>().material.SetFloat("_Smoothness", 0);
+            c = Color.white;
         }
+
+        foreach (Transform child in GetComponent<WireController>().transform)
+        {
+            child.GetComponent<Renderer>().material.color = c;
+            child.GetComponent<Renderer>().material.SetFloat("_Smoothness", 0);
+        }
+
     }
     public string GetColor()
     {
@@ -48,7 +62,15 @@ public class WireController : MonoBehaviour
             return path[path.Count - 1];
         }
     }
+    public List<int[,]> GetPossiblePaths()
+    {
+        return possiblePaths;
+    }
 
+    public void AddPossiblePath(int[,] path)
+    {
+        possiblePaths.Add(path);
+    }
     public void AddToPath(GameObject gameObject)
     {
         path.Add(gameObject);

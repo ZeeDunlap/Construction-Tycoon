@@ -143,19 +143,17 @@ public class ScrewController : MonoBehaviour
     {
         if (color == "gold" && wire.GetColor() == "black")
         {
-            canBeToggled = false;
             return true;
         }
         if (color == "silver" && wire.GetColor() == "white")
         {
-            canBeToggled = false;
             return true;
         }
         if (color == "green" && wire.GetColor() == "copper")
         {
-            canBeToggled = false;
             return true;
         }
         return false;
     } 
+
 }
