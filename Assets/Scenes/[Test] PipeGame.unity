@@ -900,6 +900,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3ab0c26861208ce45b0370c500b069e4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BoardManager
+  camera: {fileID: 1886544550}
   completeButton: {fileID: 917231527}
   pipes:
   - {fileID: 4379889586721805823, guid: 953cc2f2f219a634b9126cc294c63a6f, type: 3}

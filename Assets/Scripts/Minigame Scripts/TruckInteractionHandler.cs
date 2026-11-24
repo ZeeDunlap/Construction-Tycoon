@@ -47,7 +47,7 @@ public class TruckInteractionHandler : MonoBehaviour
             else
             {
                 x = 440f;
-                z = 200f;
+                z = 160f;
                 atHangar = true;
             }
 

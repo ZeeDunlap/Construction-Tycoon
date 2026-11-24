@@ -9,6 +9,7 @@ public class WireGameManager : MonoBehaviour
     public GameObject wire;
     public GameObject completeButton;
     public GameObject obstacle;
+    public Camera camera;
 
     private bool gameOver = false;
     private int pathsCompleted = 0;
@@ -26,18 +27,12 @@ public class WireGameManager : MonoBehaviour
     private WireController[] wires = new WireController[3];
     private GameObject[] obstacles = new GameObject[numberOfObstacles];
     private BoxCollider box;
-    private Camera _camera;
     private GameObject activeWire;
     private GameManager _gameManager;
 
-    void OnEnable()
-    {
-
-    }
-
     private void Start()
     {
-        _camera = GameObject.FindWithTag("MinigameCamera").GetComponent<Camera>();
+        //_camera = GameObject.FindWithTag("MinigameCamera").GetComponent<Camera>();
         if (!test)
         {
             _gameManager = GameObject.Find("GameManager").GetComponent<GameManager>();
@@ -65,11 +60,11 @@ public class WireGameManager : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (!test && !_gameManager.IsInPipeGame() || gameOver) return;
+        if (!test && !_gameManager.IsInGame() || gameOver) return;
 
         if (Mouse.current.leftButton.wasPressedThisFrame)
         {
-            Ray ray = _camera.ScreenPointToRay(Mouse.current.position.ReadValue());
+            Ray ray = camera.ScreenPointToRay(Mouse.current.position.ReadValue());
             Debug.DrawRay(ray.origin, ray.direction * 100f, Color.red, 2f, false);
             if (Physics.Raycast(ray, out RaycastHit hit, 50.0f))
             {
@@ -112,7 +107,7 @@ public class WireGameManager : MonoBehaviour
         // drag the wires using the mouse
         else if (Mouse.current.leftButton.isPressed)
         {
-            Ray ray = _camera.ScreenPointToRay(Mouse.current.position.ReadValue());
+            Ray ray = camera.ScreenPointToRay(Mouse.current.position.ReadValue());
             Debug.DrawRay(ray.origin, ray.direction * 100f, Color.red, 2f, false);
             if (Physics.Raycast(ray, out RaycastHit hit, 50.0f) && activeWire != null)
             {

@@ -7,7 +7,7 @@ public class GameManager : MonoBehaviour
     private QuestManager _questManager = new QuestManager();
     private PlayerData _playerData;
     private bool _playerActive = true;
-    private bool _inPipeGame = false;
+    private bool _inGame = false;
     
     
     public void Awake()
@@ -31,14 +31,14 @@ public class GameManager : MonoBehaviour
         _playerActive = true;
     }
 
-    public void SetIsInPipeGame(bool inPipeGame)
+    public void SetIsInGame(bool inPipeGame)
     {
-        _inPipeGame = inPipeGame;
+        _inGame = inPipeGame;
     }
 
-    public bool IsInPipeGame()
+    public bool IsInGame()
     {
-        return _inPipeGame;
+        return _inGame;
     }
 
     public bool IsPlayerControllable()
