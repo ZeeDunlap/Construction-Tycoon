@@ -29,11 +29,15 @@ public class PipeGameInteraction : MonoBehaviour
 
     public void OnCancel()
     {
-        interactionTip.SetActive(false);
-        _lookingAt = false;
+        if (_lookingAt)
+        {
+            interactionTip.SetActive(false);
+            _lookingAt = false;
+        }
+
     }
 
-    public void OnActionPressed(InputAction.CallbackContext context)
+    public void OnActionPressed()
     {
         Debug.Log("Action Key Pressed!");
         if (_lookingAt)
