@@ -8,11 +8,21 @@ public class GameManager : MonoBehaviour
     private PlayerData _playerData;
     private bool _playerActive = true;
     private bool _inGame = false;
-    
-    
-    public void Awake()
+
+
+    private void Awake()
     {
-        
+        // Check if an instance already exists
+        if (Instance != null && Instance != this)
+        {
+            // Destroy the new duplicate and stop executing
+            Destroy(gameObject);
+            return;
+        }
+
+        // Set this as the active instance and keep it alive
+        Instance = this;
+        DontDestroyOnLoad(gameObject);
     }
 
     public QuestManager GetQuestManager()
@@ -45,5 +55,7 @@ public class GameManager : MonoBehaviour
     {
         return _playerActive;
     }
-    
+
+    public static GameManager Instance { get; private set; }
+
 }

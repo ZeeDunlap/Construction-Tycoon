@@ -1,16 +1,16 @@
 using UnityEngine;
-using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
 
 public class TruckInteractionHandler : MonoBehaviour
 {
     public GameObject interactionTip;
+    public bool atHangar = false;
 
     private float x;
     private float z;
     private GameObject player;
     private CharacterController playerCharacterController;
     private bool _lookingAt;
-    private bool atHangar = false;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -40,12 +40,16 @@ public class TruckInteractionHandler : MonoBehaviour
         {
             if (atHangar)
             {
+                SceneManager.LoadScene("Main");
+                return;
                 x = 140f;
                 z = 160f;
                 atHangar = false;
             }
             else
             {
+                SceneManager.LoadScene("MiniGames");
+                return;
                 x = 440f;
                 z = 160f;
                 atHangar = true;
