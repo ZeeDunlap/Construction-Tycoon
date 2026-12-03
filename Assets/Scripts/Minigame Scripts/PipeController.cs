@@ -35,7 +35,7 @@ public class PipeController : MonoBehaviour
         {
             _gameManager = GameObject.Find("GameManager").GetComponent<GameManager>();
         }
-        _camera = GameObject.FindWithTag("MinigameCamera").GetComponent<Camera>();
+        //_camera = GameObject.FindWithTag("MinigameCamera").GetComponent<Camera>();
         // scale the size of the pipes based on the size of the UI
         // canvas = GetComponentInParent<Canvas>();
         // float scale = 1 / canvas.transform.localScale.x;
@@ -85,8 +85,8 @@ public class PipeController : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (!test && !_gameManager.IsInPipeGame()) return;
-        if (Mouse.current.leftButton.wasPressedThisFrame && !gameOver)
+        if (!test && !_gameManager.IsInGame()) return;
+        if (Mouse.current.leftButton.wasPressedThisFrame && !gameOver && _camera != null)
         {
             Ray ray = _camera.ScreenPointToRay(Mouse.current.position.ReadValue());
             Debug.DrawRay(ray.origin, ray.direction * 100f, Color.red, 2f, false);
@@ -161,5 +161,9 @@ public class PipeController : MonoBehaviour
     public void SetParent(PipeController parent)
     {
         this.parent = parent;
+    }
+    public void SetCamera(Camera camera)
+    {
+        this._camera = camera;
     }
 }

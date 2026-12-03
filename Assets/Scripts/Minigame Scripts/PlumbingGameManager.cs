@@ -13,6 +13,7 @@ public class PlumbingGameManager : MonoBehaviour
     private GameObject endPipe;
     private float cellSize;
 
+    public Camera camera;
     private BoxCollider box;
     public GameObject completeButton;
     public List<GameObject> pipes;
@@ -208,6 +209,7 @@ public class PlumbingGameManager : MonoBehaviour
                 pipeController.SetScale(cellSize);
                 pipeController.coordinates[0] = row;
                 pipeController.coordinates[1] = column;
+                pipeController.SetCamera(camera);
                 board[row, column] = pipe;
             }
         }
