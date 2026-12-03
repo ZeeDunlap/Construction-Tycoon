@@ -43,7 +43,7 @@ public class TruckInteractionHandler : MonoBehaviour
                 //SceneManager.LoadScene("Main");
                 //return;
                 x = 140f;
-                z = 160f;
+                z = 155f;
                 atHangar = false;
             }
             else
@@ -70,7 +70,12 @@ public class TruckInteractionHandler : MonoBehaviour
             }
 
             // move the truck
-            transform.position = new Vector3(x, transform.position.y, z);
+            if(atHangar)
+            {
+                transform.position = new Vector3(x, transform.position.y, z);
+            }
+            else
+                transform.position = new Vector3(x, transform.position.y, z + 5);
         }
     }
 }
