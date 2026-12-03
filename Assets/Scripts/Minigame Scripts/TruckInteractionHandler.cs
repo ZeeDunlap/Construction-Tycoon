@@ -40,16 +40,16 @@ public class TruckInteractionHandler : MonoBehaviour
         {
             if (atHangar)
             {
-                SceneManager.LoadScene("Main");
-                return;
+                //SceneManager.LoadScene("Main");
+                //return;
                 x = 140f;
                 z = 160f;
                 atHangar = false;
             }
             else
             {
-                SceneManager.LoadScene("MiniGames");
-                return;
+                //SceneManager.LoadScene("MiniGames");
+                //return;
                 x = 440f;
                 z = 160f;
                 atHangar = true;

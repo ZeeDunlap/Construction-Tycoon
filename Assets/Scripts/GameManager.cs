@@ -17,7 +17,7 @@ public class GameManager : MonoBehaviour
     
     private bool _playerActive = true;
     private bool _isPaused = false;
-    private bool _inPipeGame = false;
+    private bool _inGame = false;
     
     
     
@@ -83,9 +83,9 @@ public class GameManager : MonoBehaviour
         _Hud.SetActive(true);
     }
 
-    public void SetIsInGame(bool inPipeGame)
+    public void SetIsInGame(bool inGame)
     {
-        _inGame = inPipeGame;
+        _inGame = inGame;
     }
 
     public bool IsInGame()
