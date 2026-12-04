@@ -7,7 +7,7 @@ public class GameManager : MonoBehaviour
 {
     public InputActionAsset inputActionAsset;
     
-    private QuestManager _questManager = new QuestManager();
+    private QuestManager _questManager;
     private PlayerData _playerData;
 
     private GameObject _pauseMenu;
@@ -25,6 +25,7 @@ public class GameManager : MonoBehaviour
     {
         _pauseMenu = GameObject.Find("PauseMenu");
         _Hud = GameObject.Find("HUD");
+        _questManager = new QuestManager();
         
         _pauseMenu.SetActive(false);
         _Hud.SetActive(false);
@@ -43,6 +44,7 @@ public class GameManager : MonoBehaviour
         // else create a new save and use it
         EnablePlayerControl();
         _Hud.SetActive(true);
+        _questManager.StartQuest("01_BuildFoundation");
     }
 
     private void OnPause(InputAction.CallbackContext obj)

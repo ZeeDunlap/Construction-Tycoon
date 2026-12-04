@@ -1,6 +1,10 @@
-﻿using Data;
+﻿using System;
+using System.Collections.Generic;
+using System.Runtime.InteropServices.ComTypes;
+using Data;
 using Saving;
 using Unity.Properties;
+using UnityEngine;
 using UnityEngine.UIElements;
 
 namespace Management
@@ -19,11 +23,27 @@ namespace Management
         private int maxProgress = 1;
         
         private static Quests _quests;
+        private static List<QuestData> _activeQuests = new();
+        private static List<QuestData> _completedQuests = new();
 
         public QuestManager()
         {
             _quests = new Quests();
             LoadCurrentQuest();
+        }
+
+
+        public void StartQuest(String questId)
+        {
+            QuestData quest = _quests.GetQuest(questId);
+            if (quest != null)
+            {
+                DisplayQuest(quest);
+            }
+            else
+            {
+                Debug.Log("Quest not found: " + questId);
+            }
         }
         
         private void LoadCurrentQuest()
@@ -37,14 +57,28 @@ namespace Management
 
         private void DisplayQuest(QuestData quest)
         {
+            Debug.Log(quest.GetQuestDescription());
             hasActiveQuest = true;
-            activeQuestName = quest.QuestTitle;
-            activeQuestDescription = quest.QuestDescription;
+            activeQuestName = quest.GetQuestTitle();
+            activeQuestDescription = quest.GetQuestDescription();
             currentProgress = 0;
             maxProgress = 1;
         }
-        
-        
-        
+
+
+        public bool HasFinishedQuest(string questId)
+        {
+            return _completedQuests.Contains(_quests.GetQuest(questId));
+        }
+
+        public void FinishQuest(string questId)
+        {
+            QuestData quest = _quests.GetQuest(questId);
+            _completedQuests.Add(quest);
+            _activeQuests.Remove(quest);
+            QuestData nextQuest = _quests.GetQuest(quest.nextQuest);
+            DisplayQuest(nextQuest);
+            _activeQuests.Add(nextQuest);
+        }
     }
 }

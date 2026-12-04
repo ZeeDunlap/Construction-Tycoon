@@ -6,11 +6,18 @@ public class InteractionHandler : MonoBehaviour
 {
     public GameObject player;
     public UnityEvent OnHit, OnCancel; 
-    
+    public bool RequirePlayerInput = false;
+
+    private InputAction _interactionAction;
     private BoxCollider _collider;
     private Camera _camera;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     private RaycastHit _raycastHit;
+
+    void Awake()
+    {
+        _interactionAction = GameObject.Find("Player").GetComponent<PlayerInput>().actions.FindAction("Interact");
+    }
     
     void Start()
     {
@@ -28,7 +35,13 @@ public class InteractionHandler : MonoBehaviour
             // Debug.Log("GameObject is: " + hit.collider.tag);
             if (_raycastHit.collider.Equals(_collider))
             {
-                OnHit.Invoke();
+                if (_interactionAction.WasPressedThisFrame() || !RequirePlayerInput)
+                {
+                    OnHit.Invoke();   
+                } else if (RequirePlayerInput && _interactionAction.WasReleasedThisFrame())
+                {
+                    OnCancel.Invoke();
+                }
             }
             else
             {
