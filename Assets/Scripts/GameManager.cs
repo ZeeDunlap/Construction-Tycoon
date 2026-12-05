@@ -7,7 +7,7 @@ public class GameManager : MonoBehaviour
 {
     public InputActionAsset inputActionAsset;
     
-    private QuestManager _questManager;
+    private QuestManager _questManager = new();
     private PlayerData _playerData;
 
     private GameObject _pauseMenu;
@@ -23,9 +23,8 @@ public class GameManager : MonoBehaviour
     
     public void Awake()
     {
-        _pauseMenu = GameObject.Find("PauseMenu");
+        _pauseMenu = GameObject.Find("PauseCanvas");
         _Hud = GameObject.Find("HUD");
-        _questManager = new QuestManager();
         
         _pauseMenu.SetActive(false);
         _Hud.SetActive(false);
