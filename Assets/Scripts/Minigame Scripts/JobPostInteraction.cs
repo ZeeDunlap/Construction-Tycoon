@@ -4,6 +4,7 @@ using UnityEngine.InputSystem;
 public class JobPostInteraction : MonoBehaviour
 {
     public GameObject interactionTip;
+    public GameManager gameManager;
 
     private bool _lookingAt;
 
@@ -36,5 +37,10 @@ public class JobPostInteraction : MonoBehaviour
         {
             Debug.Log("Job accepted");
         }
+    }
+
+    public void CompleteJob()
+    {
+        gameManager.AddMoney(500);
     }
 }

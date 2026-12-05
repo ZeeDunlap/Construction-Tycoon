@@ -8,6 +8,7 @@ public class GameInteraction : MonoBehaviour
     public GameObject interactionTip;
     public Camera gameCamera;
     public PlayerInput input;
+    public JobPostInteraction jobPost;
     
     //private Canvas _hud;
     private Canvas _GameHud;
@@ -17,7 +18,6 @@ public class GameInteraction : MonoBehaviour
     void Start()
     {
         _gameManager = GameObject.Find("GameManager").GetComponent<GameManager>();
-        //_hud = GameObject.FindWithTag("HUD").GetComponent<Canvas>();
         _GameHud = gameObject.GetComponentInChildren<Canvas>();
     }
 
@@ -49,7 +49,6 @@ public class GameInteraction : MonoBehaviour
             gameCamera.enabled = true;
             interactionTip.SetActive(false);
             gameObject.GetComponent<BoxCollider>().enabled = false;
-            //_hud.enabled = false;
             _GameHud.enabled = true;
         }
     }
@@ -62,6 +61,6 @@ public class GameInteraction : MonoBehaviour
         _GameHud.enabled = false;
         _gameManager.SetIsInGame(false);
         _gameManager.EnablePlayerControl();
-        //_hud.enabled = true;
+        jobPost.CompleteJob();
     }
 }

@@ -814,6 +814,90 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+      - m_Target: {fileID: 937714917}
+        m_TargetAssemblyTypeName: JobPostInteraction, Assembly-CSharp
+        m_MethodName: OnActionPressed
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 2142310368}
+        m_TargetAssemblyTypeName: JobPostInteraction, Assembly-CSharp
+        m_MethodName: OnActionPressed
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 1929609614}
+        m_TargetAssemblyTypeName: JobPostInteraction, Assembly-CSharp
+        m_MethodName: OnActionPressed
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 1468345097}
+        m_TargetAssemblyTypeName: JobPostInteraction, Assembly-CSharp
+        m_MethodName: OnActionPressed
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 1128769376}
+        m_TargetAssemblyTypeName: JobPostInteraction, Assembly-CSharp
+        m_MethodName: OnActionPressed
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 1581928094}
+        m_TargetAssemblyTypeName: JobPostInteraction, Assembly-CSharp
+        m_MethodName: OnActionPressed
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 1936180752}
+        m_TargetAssemblyTypeName: JobPostInteraction, Assembly-CSharp
+        m_MethodName: OnActionPressed
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
     m_ActionId: 852140f2-7766-474d-8707-702459ba45f3
     m_ActionName: 'Player/Interact[/Keyboard/e]'
   - m_PersistentCalls:
@@ -6835,6 +6919,22 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 923249089}
   m_CullTransparentMesh: 1
+--- !u!4 &937714912 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 3063580241401925944, guid: 7eeb184b891d7b8459bdb9bb08214b3d, type: 3}
+  m_PrefabInstance: {fileID: 7502928434037280831}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &937714917 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7143104375720062907, guid: 7eeb184b891d7b8459bdb9bb08214b3d, type: 3}
+  m_PrefabInstance: {fileID: 7502928434037280831}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9ce9525ba6338624d8a0f88922c9b680, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::JobPostInteraction
 --- !u!1001 &944616240
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -7378,6 +7478,76 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 3101592208283700683, guid: e6d46bc5adb033345bce0226fa3ebf7f, type: 3}
   m_PrefabInstance: {fileID: 1068543729}
   m_PrefabAsset: {fileID: 0}
+--- !u!1001 &1073603137
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1473233790}
+    m_Modifications:
+    - target: {fileID: 3063580241401925944, guid: 7eeb184b891d7b8459bdb9bb08214b3d, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 2.23
+      objectReference: {fileID: 0}
+    - target: {fileID: 3063580241401925944, guid: 7eeb184b891d7b8459bdb9bb08214b3d, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3063580241401925944, guid: 7eeb184b891d7b8459bdb9bb08214b3d, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0.65
+      objectReference: {fileID: 0}
+    - target: {fileID: 3063580241401925944, guid: 7eeb184b891d7b8459bdb9bb08214b3d, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3063580241401925944, guid: 7eeb184b891d7b8459bdb9bb08214b3d, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3063580241401925944, guid: 7eeb184b891d7b8459bdb9bb08214b3d, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3063580241401925944, guid: 7eeb184b891d7b8459bdb9bb08214b3d, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3063580241401925944, guid: 7eeb184b891d7b8459bdb9bb08214b3d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3063580241401925944, guid: 7eeb184b891d7b8459bdb9bb08214b3d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3063580241401925944, guid: 7eeb184b891d7b8459bdb9bb08214b3d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7143104375720062907, guid: 7eeb184b891d7b8459bdb9bb08214b3d, type: 3}
+      propertyPath: interactionTip
+      value: 
+      objectReference: {fileID: 408049526}
+    - target: {fileID: 7146873160572509323, guid: 7eeb184b891d7b8459bdb9bb08214b3d, type: 3}
+      propertyPath: player
+      value: 
+      objectReference: {fileID: 81615029}
+    - target: {fileID: 7770430181965070678, guid: 7eeb184b891d7b8459bdb9bb08214b3d, type: 3}
+      propertyPath: m_Name
+      value: Job Post (3)
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 7eeb184b891d7b8459bdb9bb08214b3d, type: 3}
+--- !u!4 &1073603138 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 3063580241401925944, guid: 7eeb184b891d7b8459bdb9bb08214b3d, type: 3}
+  m_PrefabInstance: {fileID: 1073603137}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1086866697
 GameObject:
   m_ObjectHideFlags: 0
@@ -7581,6 +7751,87 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 1618085501366588497, guid: 5ba56596960506d418866b10bb750a54, type: 3}
   m_PrefabInstance: {fileID: 1088846246}
   m_PrefabAsset: {fileID: 0}
+--- !u!1001 &1128769373
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1473233790}
+    m_Modifications:
+    - target: {fileID: 3063580241401925944, guid: 7eeb184b891d7b8459bdb9bb08214b3d, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -2.62
+      objectReference: {fileID: 0}
+    - target: {fileID: 3063580241401925944, guid: 7eeb184b891d7b8459bdb9bb08214b3d, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3063580241401925944, guid: 7eeb184b891d7b8459bdb9bb08214b3d, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -3.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 3063580241401925944, guid: 7eeb184b891d7b8459bdb9bb08214b3d, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3063580241401925944, guid: 7eeb184b891d7b8459bdb9bb08214b3d, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3063580241401925944, guid: 7eeb184b891d7b8459bdb9bb08214b3d, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3063580241401925944, guid: 7eeb184b891d7b8459bdb9bb08214b3d, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3063580241401925944, guid: 7eeb184b891d7b8459bdb9bb08214b3d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3063580241401925944, guid: 7eeb184b891d7b8459bdb9bb08214b3d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3063580241401925944, guid: 7eeb184b891d7b8459bdb9bb08214b3d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7143104375720062907, guid: 7eeb184b891d7b8459bdb9bb08214b3d, type: 3}
+      propertyPath: interactionTip
+      value: 
+      objectReference: {fileID: 408049526}
+    - target: {fileID: 7146873160572509323, guid: 7eeb184b891d7b8459bdb9bb08214b3d, type: 3}
+      propertyPath: player
+      value: 
+      objectReference: {fileID: 81615029}
+    - target: {fileID: 7770430181965070678, guid: 7eeb184b891d7b8459bdb9bb08214b3d, type: 3}
+      propertyPath: m_Name
+      value: Job Post (4)
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 7eeb184b891d7b8459bdb9bb08214b3d, type: 3}
+--- !u!4 &1128769374 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 3063580241401925944, guid: 7eeb184b891d7b8459bdb9bb08214b3d, type: 3}
+  m_PrefabInstance: {fileID: 1128769373}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1128769376 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7143104375720062907, guid: 7eeb184b891d7b8459bdb9bb08214b3d, type: 3}
+  m_PrefabInstance: {fileID: 1128769373}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9ce9525ba6338624d8a0f88922c9b680, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::JobPostInteraction
 --- !u!1001 &1144586849
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -8027,6 +8278,76 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 89c9ccca26c2b8143a7a3aef58c53064, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
+--- !u!1001 &1240035155
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1473233790}
+    m_Modifications:
+    - target: {fileID: 3063580241401925944, guid: 7eeb184b891d7b8459bdb9bb08214b3d, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 2.08
+      objectReference: {fileID: 0}
+    - target: {fileID: 3063580241401925944, guid: 7eeb184b891d7b8459bdb9bb08214b3d, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3063580241401925944, guid: 7eeb184b891d7b8459bdb9bb08214b3d, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -2.68
+      objectReference: {fileID: 0}
+    - target: {fileID: 3063580241401925944, guid: 7eeb184b891d7b8459bdb9bb08214b3d, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3063580241401925944, guid: 7eeb184b891d7b8459bdb9bb08214b3d, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3063580241401925944, guid: 7eeb184b891d7b8459bdb9bb08214b3d, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3063580241401925944, guid: 7eeb184b891d7b8459bdb9bb08214b3d, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3063580241401925944, guid: 7eeb184b891d7b8459bdb9bb08214b3d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3063580241401925944, guid: 7eeb184b891d7b8459bdb9bb08214b3d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3063580241401925944, guid: 7eeb184b891d7b8459bdb9bb08214b3d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7143104375720062907, guid: 7eeb184b891d7b8459bdb9bb08214b3d, type: 3}
+      propertyPath: interactionTip
+      value: 
+      objectReference: {fileID: 408049526}
+    - target: {fileID: 7146873160572509323, guid: 7eeb184b891d7b8459bdb9bb08214b3d, type: 3}
+      propertyPath: player
+      value: 
+      objectReference: {fileID: 81615029}
+    - target: {fileID: 7770430181965070678, guid: 7eeb184b891d7b8459bdb9bb08214b3d, type: 3}
+      propertyPath: m_Name
+      value: Job Post (5)
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 7eeb184b891d7b8459bdb9bb08214b3d, type: 3}
+--- !u!4 &1240035156 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 3063580241401925944, guid: 7eeb184b891d7b8459bdb9bb08214b3d, type: 3}
+  m_PrefabInstance: {fileID: 1240035155}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1250734558
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -9342,6 +9663,137 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1446530832}
   m_CullTransparentMesh: 1
+--- !u!114 &1468345097 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7143104375720062907, guid: 7eeb184b891d7b8459bdb9bb08214b3d, type: 3}
+  m_PrefabInstance: {fileID: 1073603137}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9ce9525ba6338624d8a0f88922c9b680, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::JobPostInteraction
+--- !u!1 &1473233786
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1473233790}
+  - component: {fileID: 1473233789}
+  - component: {fileID: 1473233788}
+  - component: {fileID: 1473233787}
+  m_Layer: 0
+  m_Name: JobBoard
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!64 &1473233787
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1473233786}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: 10209, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!23 &1473233788
+MeshRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1473233786}
+  m_Enabled: 1
+  m_CastShadows: 1
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 2
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: 2da72c89deffb1642a514bc34fd67c25, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 3
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_MaskInteraction: 0
+  m_AdditionalVertexStreams: {fileID: 0}
+--- !u!33 &1473233789
+MeshFilter:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1473233786}
+  m_Mesh: {fileID: 10209, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!4 &1473233790
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1473233786}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0.5, y: 0.5, z: 0.5, w: 0.5}
+  m_LocalPosition: {x: 152.55, y: 21.453, z: 136.249}
+  m_LocalScale: {x: 0.14, y: 0.14, z: 0.21000001}
+  m_ConstrainProportionsScale: 1
+  m_Children:
+  - {fileID: 937714912}
+  - {fileID: 1895196406}
+  - {fileID: 1919360030}
+  - {fileID: 1073603138}
+  - {fileID: 1128769374}
+  - {fileID: 1240035156}
+  - {fileID: 1936180750}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 90, z: 90}
 --- !u!1 &1478800992
 GameObject:
   m_ObjectHideFlags: 0
@@ -10130,6 +10582,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 6923663106425981914, guid: 6b404646999f215428907c432cca0494, type: 3}
   m_PrefabInstance: {fileID: 1570039403}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1581928094 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7143104375720062907, guid: 7eeb184b891d7b8459bdb9bb08214b3d, type: 3}
+  m_PrefabInstance: {fileID: 1240035155}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9ce9525ba6338624d8a0f88922c9b680, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::JobPostInteraction
 --- !u!1001 &1584430870
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -11436,6 +11899,76 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 666783624414437382, guid: b5c4a528901b6b84e8f9a398baa05139, type: 3}
   m_PrefabInstance: {fileID: 1880512736}
   m_PrefabAsset: {fileID: 0}
+--- !u!1001 &1895196405
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1473233790}
+    m_Modifications:
+    - target: {fileID: 3063580241401925944, guid: 7eeb184b891d7b8459bdb9bb08214b3d, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -1.01
+      objectReference: {fileID: 0}
+    - target: {fileID: 3063580241401925944, guid: 7eeb184b891d7b8459bdb9bb08214b3d, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3063580241401925944, guid: 7eeb184b891d7b8459bdb9bb08214b3d, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -0.7701329
+      objectReference: {fileID: 0}
+    - target: {fileID: 3063580241401925944, guid: 7eeb184b891d7b8459bdb9bb08214b3d, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3063580241401925944, guid: 7eeb184b891d7b8459bdb9bb08214b3d, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3063580241401925944, guid: 7eeb184b891d7b8459bdb9bb08214b3d, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3063580241401925944, guid: 7eeb184b891d7b8459bdb9bb08214b3d, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3063580241401925944, guid: 7eeb184b891d7b8459bdb9bb08214b3d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3063580241401925944, guid: 7eeb184b891d7b8459bdb9bb08214b3d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3063580241401925944, guid: 7eeb184b891d7b8459bdb9bb08214b3d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7143104375720062907, guid: 7eeb184b891d7b8459bdb9bb08214b3d, type: 3}
+      propertyPath: interactionTip
+      value: 
+      objectReference: {fileID: 408049526}
+    - target: {fileID: 7146873160572509323, guid: 7eeb184b891d7b8459bdb9bb08214b3d, type: 3}
+      propertyPath: player
+      value: 
+      objectReference: {fileID: 81615029}
+    - target: {fileID: 7770430181965070678, guid: 7eeb184b891d7b8459bdb9bb08214b3d, type: 3}
+      propertyPath: m_Name
+      value: Job Post (1)
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 7eeb184b891d7b8459bdb9bb08214b3d, type: 3}
+--- !u!4 &1895196406 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 3063580241401925944, guid: 7eeb184b891d7b8459bdb9bb08214b3d, type: 3}
+  m_PrefabInstance: {fileID: 1895196405}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1898450950
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -11677,6 +12210,87 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 8190150474065054496, guid: f288db2f2fac64f44b09318931a30ef1, type: 3}
   m_PrefabInstance: {fileID: 1918651880}
   m_PrefabAsset: {fileID: 0}
+--- !u!1001 &1919360029
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1473233790}
+    m_Modifications:
+    - target: {fileID: 3063580241401925944, guid: 7eeb184b891d7b8459bdb9bb08214b3d, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -2.69
+      objectReference: {fileID: 0}
+    - target: {fileID: 3063580241401925944, guid: 7eeb184b891d7b8459bdb9bb08214b3d, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3063580241401925944, guid: 7eeb184b891d7b8459bdb9bb08214b3d, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 1.17
+      objectReference: {fileID: 0}
+    - target: {fileID: 3063580241401925944, guid: 7eeb184b891d7b8459bdb9bb08214b3d, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3063580241401925944, guid: 7eeb184b891d7b8459bdb9bb08214b3d, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3063580241401925944, guid: 7eeb184b891d7b8459bdb9bb08214b3d, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3063580241401925944, guid: 7eeb184b891d7b8459bdb9bb08214b3d, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3063580241401925944, guid: 7eeb184b891d7b8459bdb9bb08214b3d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3063580241401925944, guid: 7eeb184b891d7b8459bdb9bb08214b3d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3063580241401925944, guid: 7eeb184b891d7b8459bdb9bb08214b3d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7143104375720062907, guid: 7eeb184b891d7b8459bdb9bb08214b3d, type: 3}
+      propertyPath: interactionTip
+      value: 
+      objectReference: {fileID: 408049526}
+    - target: {fileID: 7146873160572509323, guid: 7eeb184b891d7b8459bdb9bb08214b3d, type: 3}
+      propertyPath: player
+      value: 
+      objectReference: {fileID: 81615029}
+    - target: {fileID: 7770430181965070678, guid: 7eeb184b891d7b8459bdb9bb08214b3d, type: 3}
+      propertyPath: m_Name
+      value: Job Post (2)
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 7eeb184b891d7b8459bdb9bb08214b3d, type: 3}
+--- !u!4 &1919360030 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 3063580241401925944, guid: 7eeb184b891d7b8459bdb9bb08214b3d, type: 3}
+  m_PrefabInstance: {fileID: 1919360029}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1929609614 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7143104375720062907, guid: 7eeb184b891d7b8459bdb9bb08214b3d, type: 3}
+  m_PrefabInstance: {fileID: 1919360029}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9ce9525ba6338624d8a0f88922c9b680, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::JobPostInteraction
 --- !u!1 &1935588789
 GameObject:
   m_ObjectHideFlags: 0
@@ -11883,6 +12497,87 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: c3aac5d421d6acc4ab9acf569f205513, type: 3}
+--- !u!1001 &1936180749
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1473233790}
+    m_Modifications:
+    - target: {fileID: 3063580241401925944, guid: 7eeb184b891d7b8459bdb9bb08214b3d, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -1.46
+      objectReference: {fileID: 0}
+    - target: {fileID: 3063580241401925944, guid: 7eeb184b891d7b8459bdb9bb08214b3d, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3063580241401925944, guid: 7eeb184b891d7b8459bdb9bb08214b3d, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 2.59
+      objectReference: {fileID: 0}
+    - target: {fileID: 3063580241401925944, guid: 7eeb184b891d7b8459bdb9bb08214b3d, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3063580241401925944, guid: 7eeb184b891d7b8459bdb9bb08214b3d, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3063580241401925944, guid: 7eeb184b891d7b8459bdb9bb08214b3d, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3063580241401925944, guid: 7eeb184b891d7b8459bdb9bb08214b3d, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3063580241401925944, guid: 7eeb184b891d7b8459bdb9bb08214b3d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3063580241401925944, guid: 7eeb184b891d7b8459bdb9bb08214b3d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3063580241401925944, guid: 7eeb184b891d7b8459bdb9bb08214b3d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7143104375720062907, guid: 7eeb184b891d7b8459bdb9bb08214b3d, type: 3}
+      propertyPath: interactionTip
+      value: 
+      objectReference: {fileID: 408049526}
+    - target: {fileID: 7146873160572509323, guid: 7eeb184b891d7b8459bdb9bb08214b3d, type: 3}
+      propertyPath: player
+      value: 
+      objectReference: {fileID: 81615029}
+    - target: {fileID: 7770430181965070678, guid: 7eeb184b891d7b8459bdb9bb08214b3d, type: 3}
+      propertyPath: m_Name
+      value: Job Post (6)
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 7eeb184b891d7b8459bdb9bb08214b3d, type: 3}
+--- !u!4 &1936180750 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 3063580241401925944, guid: 7eeb184b891d7b8459bdb9bb08214b3d, type: 3}
+  m_PrefabInstance: {fileID: 1936180749}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1936180752 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7143104375720062907, guid: 7eeb184b891d7b8459bdb9bb08214b3d, type: 3}
+  m_PrefabInstance: {fileID: 1936180749}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9ce9525ba6338624d8a0f88922c9b680, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::JobPostInteraction
 --- !u!1 &1939725502
 GameObject:
   m_ObjectHideFlags: 0
@@ -12910,6 +13605,17 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2126830151}
   m_CullTransparentMesh: 1
+--- !u!114 &2142310368 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7143104375720062907, guid: 7eeb184b891d7b8459bdb9bb08214b3d, type: 3}
+  m_PrefabInstance: {fileID: 1895196405}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9ce9525ba6338624d8a0f88922c9b680, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::JobPostInteraction
 --- !u!1 &2144601464
 GameObject:
   m_ObjectHideFlags: 0
@@ -13184,6 +13890,71 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2146081641}
   m_CullTransparentMesh: 1
+--- !u!1001 &7502928434037280831
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1473233790}
+    m_Modifications:
+    - target: {fileID: 3063580241401925944, guid: 7eeb184b891d7b8459bdb9bb08214b3d, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 3063580241401925944, guid: 7eeb184b891d7b8459bdb9bb08214b3d, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3063580241401925944, guid: 7eeb184b891d7b8459bdb9bb08214b3d, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 3.05
+      objectReference: {fileID: 0}
+    - target: {fileID: 3063580241401925944, guid: 7eeb184b891d7b8459bdb9bb08214b3d, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3063580241401925944, guid: 7eeb184b891d7b8459bdb9bb08214b3d, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3063580241401925944, guid: 7eeb184b891d7b8459bdb9bb08214b3d, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3063580241401925944, guid: 7eeb184b891d7b8459bdb9bb08214b3d, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3063580241401925944, guid: 7eeb184b891d7b8459bdb9bb08214b3d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3063580241401925944, guid: 7eeb184b891d7b8459bdb9bb08214b3d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3063580241401925944, guid: 7eeb184b891d7b8459bdb9bb08214b3d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7143104375720062907, guid: 7eeb184b891d7b8459bdb9bb08214b3d, type: 3}
+      propertyPath: interactionTip
+      value: 
+      objectReference: {fileID: 408049526}
+    - target: {fileID: 7146873160572509323, guid: 7eeb184b891d7b8459bdb9bb08214b3d, type: 3}
+      propertyPath: player
+      value: 
+      objectReference: {fileID: 81615029}
+    - target: {fileID: 7770430181965070678, guid: 7eeb184b891d7b8459bdb9bb08214b3d, type: 3}
+      propertyPath: m_Name
+      value: Job Post
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 7eeb184b891d7b8459bdb9bb08214b3d, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -13201,6 +13972,7 @@ SceneRoots:
   - {fileID: 1258884657}
   - {fileID: 744714790}
   - {fileID: 956448449}
+  - {fileID: 1473233790}
   - {fileID: 366558313}
   - {fileID: 1359365114}
   - {fileID: 313741706}
