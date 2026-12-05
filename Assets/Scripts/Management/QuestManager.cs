@@ -76,6 +76,7 @@ namespace Management
             QuestData quest = _quests.GetQuest(questId);
             _completedQuests.Add(quest);
             _activeQuests.Remove(quest);
+            Debug.Log("Next Quest: " + quest.nextQuest);
             QuestData nextQuest = _quests.GetQuest(quest.nextQuest);
             DisplayQuest(nextQuest);
             _activeQuests.Add(nextQuest);

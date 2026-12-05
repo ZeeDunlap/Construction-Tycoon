@@ -4,7 +4,6 @@ using UnityEngine;
 public class FoundationFiller : MonoBehaviour
 {
     public bool isBuilding = false;
-    public bool completed = false;
     public float heightChange;
     private float _defaultHeight;
     private BoxCollider _collider;
@@ -30,6 +29,7 @@ public class FoundationFiller : MonoBehaviour
 
     private void OnCompleted()
     {
+        Debug.Log("Completed Foundation");
         _questManager.FinishQuest("01_BuildFoundation");
     }
 
@@ -45,11 +45,9 @@ public class FoundationFiller : MonoBehaviour
         }
         else
         {
-            if (!completed)
-            {
-                completed = true;
-                OnCompleted();
-            }
+            // Disable This Script when completed
+            enabled = false;
+            OnCompleted();
         }
     }
 }

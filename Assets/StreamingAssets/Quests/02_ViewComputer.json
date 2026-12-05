@@ -1,6 +1,6 @@
 ﻿{
-  "id": "01_BuildFoundation",
-  "questTitle": "Build a Foundation",
-  "questDescription": "Construct the foundation for your new warehouse",
-  "nextQuest": "02_ViewComputer"
+  "id": "02_ViewComputer",
+  "questTitle": "Access your Computer",
+  "questDescription": "Go to your computer",
+  "nextQuest": "03_SelectAJob"
 }
