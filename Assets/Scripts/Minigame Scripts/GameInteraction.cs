@@ -2,6 +2,7 @@
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.UI;
 
 public class GameInteraction : MonoBehaviour
 {
@@ -9,7 +10,8 @@ public class GameInteraction : MonoBehaviour
     public Camera gameCamera;
     public PlayerInput input;
     public JobPostInteraction jobPost;
-    
+    public GameObject completeButton;
+
     //private Canvas _hud;
     private Canvas _GameHud;
     private GameManager _gameManager;
@@ -62,5 +64,6 @@ public class GameInteraction : MonoBehaviour
         _gameManager.SetIsInGame(false);
         _gameManager.EnablePlayerControl();
         jobPost.CompleteJob();
+        completeButton.SetActive(false);
     }
 }

@@ -5,6 +5,7 @@ public class JobPostInteraction : MonoBehaviour
 {
     public GameObject interactionTip;
     public GameManager gameManager;
+    public string jobType;
 
     private bool _lookingAt;
 
@@ -32,7 +33,6 @@ public class JobPostInteraction : MonoBehaviour
 
     public void OnActionPressed()
     {
-        Debug.Log("Action Key Pressed!");
         if (_lookingAt)
         {
             Debug.Log("Job accepted");
@@ -41,6 +41,14 @@ public class JobPostInteraction : MonoBehaviour
 
     public void CompleteJob()
     {
-        gameManager.AddMoney(500);
+        int payment;
+        if (jobType == "Pipe") {
+            payment = 200;
+        }
+        else
+        {
+            payment = 250;
+        }
+        gameManager.AddMoney(payment);
     }
 }
