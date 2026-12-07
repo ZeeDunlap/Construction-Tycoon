@@ -22,14 +22,17 @@ namespace Saving
             foreach(var questFile in questFiles)
             {
                 Debug.Log("Loading Quest: " + questFile);
-                _quests.Add(JsonUtility.FromJson<QuestData>(File.ReadAllText(questFile)));
+                Debug.Log("Text is: " +  File.ReadAllText(questFile));
+                var data = QuestData.Load(File.ReadAllText(questFile));
+                Debug.Log("Id: " + data.GetId());
+                _quests.Add(data);
             }
             Debug.Log("Done Loading Quests!");
         }
 
         public QuestData GetQuest(string questId)
         {
-            return _quests.Find((quest) => quest.Id == questId);
+            return _quests.Find((quest) => quest.GetId() == questId);
         }
     }
 }

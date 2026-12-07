@@ -8,7 +8,7 @@ public class GameManager : MonoBehaviour
 {
     public InputActionAsset inputActionAsset;
     
-    private QuestManager _questManager = new QuestManager();
+    private QuestManager _questManager = new();
     private PlayerData _playerData;
 
     private GameObject _pauseMenu;
@@ -25,7 +25,7 @@ public class GameManager : MonoBehaviour
     
     public void Awake()
     {
-        _pauseMenu = GameObject.Find("PauseMenu");
+        _pauseMenu = GameObject.Find("PauseCanvas");
         _Hud = GameObject.Find("HUD");
         _moneyHud = GameObject.Find("CurrencyPanel");
 
@@ -47,6 +47,7 @@ public class GameManager : MonoBehaviour
         EnablePlayerControl();
         _Hud.SetActive(true);
         AddMoney(12450);
+        _questManager.StartQuest("01_BuildFoundation");
     }
 
     private void OnPause(InputAction.CallbackContext obj)

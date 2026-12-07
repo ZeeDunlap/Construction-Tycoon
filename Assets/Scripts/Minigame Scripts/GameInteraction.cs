@@ -41,7 +41,6 @@ public class GameInteraction : MonoBehaviour
 
     public void OnActionPressed()
     {
-        Debug.Log("Action Key Pressed!");
         if (_lookingAt)
         {
             Cursor.lockState = CursorLockMode.None;
