@@ -105,7 +105,7 @@ public class GameManager : MonoBehaviour
     public void AddMoney(int amount)
     {
         money += amount;
-        _moneyHud.GetComponentInChildren<TextMeshProUGUI>().text = $"CURRENCY\n{money:C2}";
+        _moneyHud.GetComponentInChildren<TextMeshProUGUI>().text = $"CURRENCY\n{money:C0}";
     }
 
     public static GameManager Instance { get; private set; }

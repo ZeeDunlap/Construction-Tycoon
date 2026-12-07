@@ -4,15 +4,17 @@ using UnityEngine.InputSystem;
 public class JobPostInteraction : MonoBehaviour
 {
     public GameObject interactionTip;
+    public GameObject canvas;
     public GameManager gameManager;
     public string jobType;
 
     private bool _lookingAt;
+    private GameManager _gameManager;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-
+        _gameManager = GameObject.Find("GameManager").GetComponent<GameManager>();
     }
 
     public void OnHit()
@@ -35,7 +37,9 @@ public class JobPostInteraction : MonoBehaviour
     {
         if (_lookingAt)
         {
-            Debug.Log("Job accepted");
+            Cursor.lockState = CursorLockMode.None;
+            _gameManager.DisablePlayerControl();
+            canvas.SetActive(true);
         }
     }
 
@@ -50,5 +54,11 @@ public class JobPostInteraction : MonoBehaviour
             payment = 250;
         }
         gameManager.AddMoney(payment);
+    }
+
+    public void CloseCanvas()
+    {
+        canvas.SetActive(false);
+        _gameManager.EnablePlayerControl();
     }
 }
