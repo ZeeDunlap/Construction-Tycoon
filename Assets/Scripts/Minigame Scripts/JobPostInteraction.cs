@@ -1,20 +1,26 @@
+using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.UI;
 
 public class JobPostInteraction : MonoBehaviour
 {
+    public GameManager gameManager;
     public GameObject interactionTip;
     public GameObject canvas;
-    public GameManager gameManager;
+    public GameObject paymentText;
+    public GameObject descriptionText;
     public string jobType;
 
     private bool _lookingAt;
     private GameManager _gameManager;
+    private int payment;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         _gameManager = GameObject.Find("GameManager").GetComponent<GameManager>();
+        payment = Random.Range(15, 50) * 10;
     }
 
     public void OnHit()
@@ -40,20 +46,15 @@ public class JobPostInteraction : MonoBehaviour
             Cursor.lockState = CursorLockMode.None;
             _gameManager.DisablePlayerControl();
             canvas.SetActive(true);
+            paymentText.GetComponent<TextMeshProUGUI>().text = $"Payment: ${payment}";
+            descriptionText.GetComponent<TextMeshProUGUI>().text = jobType;
         }
     }
 
     public void CompleteJob()
     {
-        int payment;
-        if (jobType == "Pipe") {
-            payment = 200;
-        }
-        else
-        {
-            payment = 250;
-        }
         gameManager.AddMoney(payment);
+        payment = Random.Range(15, 50) * 10;
     }
 
     public void CloseCanvas()
