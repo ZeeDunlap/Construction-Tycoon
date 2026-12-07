@@ -8,6 +8,9 @@ public class FoundationFiller : MonoBehaviour
     private float _defaultHeight;
     private BoxCollider _collider;
     private QuestManager _questManager;
+    private InteractionHandler _interactionHandler;
+    
+    public GameObject InteractionHint;
 
 
     private void Awake()
@@ -15,6 +18,18 @@ public class FoundationFiller : MonoBehaviour
         _defaultHeight = transform.position.y;
         _collider = GetComponent<BoxCollider>();
         _questManager = GameObject.Find("GameManager").GetComponent<GameManager>().GetQuestManager();
+        _interactionHandler = GetComponent<InteractionHandler>();
+        /*_interactionHint = GameObject.FindAnyObjectByType<>("BuildInteractionTip");*/
+    }
+
+    public void ShowTooltip()
+    {
+        InteractionHint.SetActive(true);
+    }
+
+    public void HideTooltip()
+    {
+        InteractionHint.SetActive(false);
     }
 
     public void StartBuild()
@@ -29,6 +44,7 @@ public class FoundationFiller : MonoBehaviour
 
     private void OnCompleted()
     {
+        _interactionHandler.DisableHoverTrigger();
         Debug.Log("Completed Foundation");
         _questManager.FinishQuest("01_BuildFoundation");
     }
