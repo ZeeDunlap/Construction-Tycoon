@@ -52,6 +52,7 @@ public class HUDController : MonoBehaviour
             xpBarFill.fillAmount =
                 (float)currentXP / xpToNextLevel;
         }
+        xpBarFill.rectTransform.localScale = new Vector3((float)currentXP / xpToNextLevel, 1, 1);
     }
 
     public void AddMoney(int amount)

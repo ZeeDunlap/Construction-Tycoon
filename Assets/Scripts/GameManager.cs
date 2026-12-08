@@ -1,6 +1,7 @@
 
 using Management;
 using TMPro;
+using Unity.Mathematics;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -19,16 +20,15 @@ public class GameManager : MonoBehaviour
     private bool _playerActive = true;
     private bool _isPaused = false;
     private bool _inGame = false;
-    private int money = 0;
-    
-    
-    
+
+
+
+
     public void Awake()
     {
         _pauseMenu = GameObject.Find("PauseCanvas");
         _Hud = GameObject.Find("HUD");
-        _moneyHud = GameObject.Find("CurrencyPanel");
-
+        
         _pauseMenu.SetActive(false);
         _Hud.SetActive(false);
         inputActionAsset.FindAction("Pause").performed += OnPause;
@@ -46,7 +46,6 @@ public class GameManager : MonoBehaviour
         // else create a new save and use it
         EnablePlayerControl();
         _Hud.SetActive(true);
-        AddMoney(12450);
         _questManager.StartQuest("01_BuildFoundation");
     }
 
@@ -101,12 +100,6 @@ public class GameManager : MonoBehaviour
     public bool IsPlayerControllable()
     {
         return _playerActive;
-    }
-
-    public void AddMoney(int amount)
-    {
-        money += amount;
-        _moneyHud.GetComponentInChildren<TextMeshProUGUI>().text = $"CURRENCY\n{money:C0}";
     }
 
     public static GameManager Instance { get; private set; }

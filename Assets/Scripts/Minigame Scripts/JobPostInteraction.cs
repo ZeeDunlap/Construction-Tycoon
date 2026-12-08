@@ -1,4 +1,5 @@
 using TMPro;
+using Unity.Mathematics;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
@@ -6,6 +7,7 @@ using UnityEngine.UI;
 public class JobPostInteraction : MonoBehaviour
 {
     public GameManager gameManager;
+    public HUDController hudController;
     public GameObject interactionTip;
     public GameObject canvas;
     public GameObject paymentText;
@@ -21,7 +23,7 @@ public class JobPostInteraction : MonoBehaviour
     void Start()
     {
         _gameManager = GameObject.Find("GameManager").GetComponent<GameManager>();
-        payment = Random.Range(15, 50) * 10;
+        payment = UnityEngine.Random.Range(15, 50) * 10;
     }
 
     public void OnHit()
@@ -56,8 +58,10 @@ public class JobPostInteraction : MonoBehaviour
     {
         if (_accepted)
         {
-            gameManager.AddMoney(payment);
-            payment = Random.Range(15, 50) * 10;
+            hudController.AddMoney(payment);
+            hudController.AddXP(payment / 10);
+            // The amount of money received for the next job is increased depending on the player's level
+            payment = (int)(UnityEngine.Random.Range(15, 50) * math.pow(1.25, hudController.level - 1)) * 10;
             _accepted = false;
         }
 
