@@ -1,4 +1,3 @@
-using System;
 using UnityEngine;
 using UnityEngine.UIElements;
 
@@ -34,6 +33,7 @@ public class MainMenuController : MonoBehaviour
     private void Settings()
     {
         Debug.Log("Settings button clicked");
+        _gameManager.OpenSettings();
     }
 
     private void Quit()
