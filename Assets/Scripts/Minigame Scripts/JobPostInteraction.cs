@@ -1,12 +1,9 @@
 using TMPro;
 using Unity.Mathematics;
 using UnityEngine;
-using UnityEngine.InputSystem;
-using UnityEngine.UI;
 
 public class JobPostInteraction : MonoBehaviour
 {
-    public GameManager gameManager;
     public HUDController hudController;
     public GameObject interactionTip;
     public GameObject canvas;

@@ -1335,8 +1335,8 @@ MonoBehaviour:
   interactionTip: {fileID: 408049526}
   gameCamera: {fileID: 828774366}
   input: {fileID: 81615036}
-  jobPost: {fileID: 0}
-  completeButton: {fileID: 0}
+  jobPost: {fileID: 132291679}
+  completeButton: {fileID: 337580441}
 --- !u!114 &116999710
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1513,13 +1513,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9ce9525ba6338624d8a0f88922c9b680, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::JobPostInteraction
-  gameManager: {fileID: 0}
-  hudController: {fileID: 0}
-  interactionTip: {fileID: 0}
-  canvas: {fileID: 0}
-  paymentText: {fileID: 0}
-  descriptionText: {fileID: 0}
-  jobType: 
+  hudController: {fileID: 42011476}
+  interactionTip: {fileID: 408049526}
+  canvas: {fileID: 712301382}
+  paymentText: {fileID: 529770778}
+  descriptionText: {fileID: 1267301116}
+  jobType: Wire
 --- !u!114 &132291680
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1959,8 +1958,8 @@ RectTransform:
   m_Children:
   - {fileID: 1248572864}
   - {fileID: 915725156}
-  - {fileID: 1506994098}
   - {fileID: 1158610014}
+  - {fileID: 1506994098}
   m_Father: {fileID: 445053267}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -2461,8 +2460,8 @@ MonoBehaviour:
   interactionTip: {fileID: 408049526}
   gameCamera: {fileID: 1288165462}
   input: {fileID: 81615036}
-  jobPost: {fileID: 0}
-  completeButton: {fileID: 0}
+  jobPost: {fileID: 359532397}
+  completeButton: {fileID: 231478627}
 --- !u!1001 &251966365
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3740,13 +3739,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9ce9525ba6338624d8a0f88922c9b680, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::JobPostInteraction
-  gameManager: {fileID: 0}
-  hudController: {fileID: 0}
-  interactionTip: {fileID: 0}
-  canvas: {fileID: 0}
-  paymentText: {fileID: 0}
-  descriptionText: {fileID: 0}
-  jobType: 
+  hudController: {fileID: 42011476}
+  interactionTip: {fileID: 408049526}
+  canvas: {fileID: 182023337}
+  paymentText: {fileID: 1158610013}
+  descriptionText: {fileID: 1506994097}
+  jobType: Pipe
 --- !u!114 &359532398
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6137,8 +6135,8 @@ RectTransform:
   m_Children:
   - {fileID: 1869887698}
   - {fileID: 1844666080}
-  - {fileID: 1267301119}
   - {fileID: 529770781}
+  - {fileID: 1267301119}
   m_Father: {fileID: 445053267}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -11065,8 +11063,8 @@ Transform:
   - {fileID: 1584430871}
   - {fileID: 260285708}
   - {fileID: 1600855531}
-  - {fileID: 116999713}
   - {fileID: 251232403}
+  - {fileID: 116999713}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: -90.00001, z: 0}
 --- !u!1001 &1390381612

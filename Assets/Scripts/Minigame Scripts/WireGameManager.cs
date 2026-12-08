@@ -220,7 +220,8 @@ public class WireGameManager : MonoBehaviour
             coordinateIndex = 0;
             foreach (int[] coordinate in screwCoordinates)
             {
-                if (wire.transform.position.y == (coordinate[0] - boardSize / 2) * spacing &&
+                int row = (int)((wire.transform.position.y - transform.position.y) / spacing + boardSize / 2 + .05);
+                if (row == coordinate[0] &&
                 ((coordinate[1] == 0 && wire.transform.localPosition.x < 0) ||
                 (coordinate[1] == boardSize - 1 && wire.transform.localPosition.x > 0)))
                 {
