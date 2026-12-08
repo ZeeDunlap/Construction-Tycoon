@@ -15,6 +15,7 @@ public class JobPostInteraction : MonoBehaviour
     private bool _lookingAt;
     private GameManager _gameManager;
     private int payment;
+    private bool _accepted = false;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -53,13 +54,24 @@ public class JobPostInteraction : MonoBehaviour
 
     public void CompleteJob()
     {
-        gameManager.AddMoney(payment);
-        payment = Random.Range(15, 50) * 10;
+        if (_accepted)
+        {
+            gameManager.AddMoney(payment);
+            payment = Random.Range(15, 50) * 10;
+            _accepted = false;
+        }
+
     }
 
     public void CloseCanvas()
     {
         canvas.SetActive(false);
         _gameManager.EnablePlayerControl();
+    }
+
+    public void AcceptJob()
+    {
+        _accepted = true;
+        CloseCanvas();
     }
 }
