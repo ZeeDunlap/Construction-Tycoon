@@ -4,15 +4,18 @@ using TMPro;
 using Unity.Mathematics;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.Serialization;
+using Cursor = UnityEngine.Cursor;
 
 public class GameManager : MonoBehaviour
 {
     public InputActionAsset inputActionAsset;
+    public GameObject settingsMenu;
+    public GameObject pauseMenu;
     
     private QuestManager _questManager = new();
     private PlayerData _playerData;
-
-    private GameObject _pauseMenu;
+    
     private GameObject _Hud;
     private GameObject _moneyHud;
     private GameObject _experienceHud;
@@ -20,20 +23,33 @@ public class GameManager : MonoBehaviour
     private bool _playerActive = true;
     private bool _isPaused = false;
     private bool _inGame = false;
-
-
-
-
+    private bool _inSettings = false;
+    private bool _inMainMenu = true;
+    
+    
+    
     public void Awake()
     {
-        _pauseMenu = GameObject.Find("PauseCanvas");
         _Hud = GameObject.Find("HUD");
         
-        _pauseMenu.SetActive(false);
         _Hud.SetActive(false);
         inputActionAsset.FindAction("Pause").performed += OnPause;
         DisablePlayerControl();
     }
+
+    public void OpenSettings()
+    {
+        _inSettings = true;
+        Debug.Log("Opening Settings");
+        settingsMenu.SetActive(true);
+    }
+
+    public void CloseSettings()
+    {
+        settingsMenu.SetActive(false);
+        _inSettings = false;
+    }
+    
 
     public void StartGame()
     {
@@ -44,6 +60,7 @@ public class GameManager : MonoBehaviour
         // if there is load it
         
         // else create a new save and use it
+        _inMainMenu = false;
         EnablePlayerControl();
         _Hud.SetActive(true);
         _questManager.StartQuest("01_BuildFoundation");
@@ -51,7 +68,24 @@ public class GameManager : MonoBehaviour
 
     private void OnPause(InputAction.CallbackContext obj)
     {
+        if (_inSettings)
+        {
+            CloseSettings();
+            return;
+        }
+        if (_inMainMenu)
+        {
+            return;
+        }
         PauseGame();
+    }
+
+    public void ResumeGame()
+    {
+        if (_isPaused)
+        {
+            PauseGame();
+        }
     }
 
     public void PauseGame()
@@ -65,7 +99,7 @@ public class GameManager : MonoBehaviour
         {
             EnablePlayerControl();
         }
-        _pauseMenu.SetActive(_isPaused);
+        pauseMenu.SetActive(_isPaused);
         Cursor.lockState = _isPaused ? CursorLockMode.None : CursorLockMode.Locked;
     }
 
@@ -101,7 +135,5 @@ public class GameManager : MonoBehaviour
     {
         return _playerActive;
     }
-
-    public static GameManager Instance { get; private set; }
 
 }
