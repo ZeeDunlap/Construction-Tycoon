@@ -1335,8 +1335,8 @@ MonoBehaviour:
   interactionTip: {fileID: 408049526}
   gameCamera: {fileID: 828774366}
   input: {fileID: 81615036}
-  jobPost: {fileID: 132291679}
-  completeButton: {fileID: 337580441}
+  jobPost: {fileID: 0}
+  completeButton: {fileID: 0}
 --- !u!114 &116999710
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1513,13 +1513,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9ce9525ba6338624d8a0f88922c9b680, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::JobPostInteraction
-  gameManager: {fileID: 1844756120}
-  hudController: {fileID: 42011476}
-  interactionTip: {fileID: 408049526}
-  canvas: {fileID: 712301382}
-  paymentText: {fileID: 529770778}
-  descriptionText: {fileID: 1267301116}
-  jobType: Wire
+  gameManager: {fileID: 0}
+  hudController: {fileID: 0}
+  interactionTip: {fileID: 0}
+  canvas: {fileID: 0}
+  paymentText: {fileID: 0}
+  descriptionText: {fileID: 0}
+  jobType: 
 --- !u!114 &132291680
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2461,8 +2461,8 @@ MonoBehaviour:
   interactionTip: {fileID: 408049526}
   gameCamera: {fileID: 1288165462}
   input: {fileID: 81615036}
-  jobPost: {fileID: 359532397}
-  completeButton: {fileID: 231478627}
+  jobPost: {fileID: 0}
+  completeButton: {fileID: 0}
 --- !u!1001 &251966365
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3740,13 +3740,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9ce9525ba6338624d8a0f88922c9b680, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::JobPostInteraction
-  gameManager: {fileID: 1844756120}
-  hudController: {fileID: 42011476}
-  interactionTip: {fileID: 408049526}
-  canvas: {fileID: 182023337}
-  paymentText: {fileID: 1158610013}
-  descriptionText: {fileID: 1506994097}
-  jobType: Pipe
+  gameManager: {fileID: 0}
+  hudController: {fileID: 0}
+  interactionTip: {fileID: 0}
+  canvas: {fileID: 0}
+  paymentText: {fileID: 0}
+  descriptionText: {fileID: 0}
+  jobType: 
 --- !u!114 &359532398
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -13482,8 +13482,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   isBuilding: 0
-  heightChange: 0
-  InteractionHint: {fileID: 0}
+  heightChange: 0.25
+  InteractionHint: {fileID: 1471518944}
 --- !u!114 &1766743532
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -13529,12 +13529,36 @@ MonoBehaviour:
         m_CallState: 2
   OnHoverEnter:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1766743531}
+        m_TargetAssemblyTypeName: FoundationFiller, Assembly-CSharp
+        m_MethodName: ShowTooltip
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   OnHoverExit:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1766743531}
+        m_TargetAssemblyTypeName: FoundationFiller, Assembly-CSharp
+        m_MethodName: HideTooltip
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   hoverTriggered: 0
-  RequirePlayerInput: 0
+  RequirePlayerInput: 1
 --- !u!4 &1767544736 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 5001828567262197626, guid: c3aac5d421d6acc4ab9acf569f205513, type: 3}
