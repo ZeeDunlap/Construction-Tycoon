@@ -1,11 +1,15 @@
-﻿using UnityEditor;
+﻿using UI.UI_Elements;
+using UnityEditor;
 using UnityEngine;
 using UnityEngine.UIElements;
+using Utils;
 
 namespace UI
 {
     public class HUDQuestInfo: MonoBehaviour
     {
+        public IconDatabase iconDatabase;
+        
         private GameManager _gameManager;
         
         public void OnEnable()
@@ -33,6 +37,14 @@ namespace UI
             var group = new ConverterGroup("Visibility");
             group.AddConverter((ref bool visible) => new StyleEnum<Visibility>(visible ? Visibility.Visible : Visibility.Hidden));
             ConverterGroups.RegisterConverterGroup(group);
+            var descriptionGroup = new ConverterGroup("Description With Keybinds");
+            descriptionGroup.AddConverter((ref string description) =>
+            {
+                IconLabel label = new IconLabel();
+                label.value = description;
+                return label;
+            });
+            ConverterGroups.RegisterConverterGroup(descriptionGroup);
         }
     }
 }
