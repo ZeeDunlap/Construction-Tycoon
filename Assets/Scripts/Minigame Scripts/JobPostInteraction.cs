@@ -105,6 +105,10 @@ public class JobPostInteraction : MonoBehaviour
 
     public void AcceptJob()
     {
+        if (!_gameManager.GetQuestManager().HasFinishedQuest("03_SelectAJob"))
+        {
+            _gameManager.GetQuestManager().FinishQuest("03_SelectAJob");
+        }
         _accepted = true;
         CloseCanvas();
     }
