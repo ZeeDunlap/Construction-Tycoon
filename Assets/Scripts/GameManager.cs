@@ -4,7 +4,6 @@ using TMPro;
 using Unity.Mathematics;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using UnityEngine.Serialization;
 using Cursor = UnityEngine.Cursor;
 
 public class GameManager : MonoBehaviour
@@ -12,6 +11,7 @@ public class GameManager : MonoBehaviour
     public InputActionAsset inputActionAsset;
     public GameObject settingsMenu;
     public GameObject pauseMenu;
+    public Canvas phoneMenu;
     
     private QuestManager _questManager = new();
     private PlayerData _playerData;
@@ -21,19 +21,29 @@ public class GameManager : MonoBehaviour
     private GameObject _experienceHud;
     
     private bool _playerActive = true;
-    private bool _isPaused = false;
-    private bool _inGame = false;
-    private bool _inSettings = false;
+    private bool _isPaused; // false
+    private bool _inGame; // false
+    private bool _inSettings; // false
     private bool _inMainMenu = true;
-    
-    
+    private bool _isPhoneOpened = false;
     
     public void Awake()
     {
         _Hud = GameObject.Find("HUD");
-        
         _Hud.SetActive(false);
+        
         inputActionAsset.FindAction("Pause").performed += OnPause;
+        inputActionAsset.FindAction("Open Phone").performed += (callback) =>
+        {
+            if (_isPhoneOpened)
+            {
+                ClosePhoneMenu();
+            }
+            else
+            {
+                OpenPhoneMenu();
+            }
+        };
         DisablePlayerControl();
     }
 
@@ -48,6 +58,23 @@ public class GameManager : MonoBehaviour
     {
         settingsMenu.SetActive(false);
         _inSettings = false;
+    }
+
+    public void OpenPhoneMenu()
+    {
+        phoneMenu.transform.GetChild(0).position -= new Vector3(0, 600, 0);
+        phoneMenu.gameObject.SetActive(true);
+        phoneMenu.transform.GetChild(0).position += new Vector3(0, 600, 0);
+        _isPhoneOpened = true;
+        Debug.Log("Opening Phone Menu");
+    }
+
+    public void ClosePhoneMenu()
+    {
+        phoneMenu.transform.position -= new Vector3(0, 600, 0);
+        phoneMenu.gameObject.SetActive(false);
+        _isPhoneOpened = false;
+        Debug.Log("Closing Phone Menu");
     }
     
 
@@ -88,7 +115,7 @@ public class GameManager : MonoBehaviour
         }
     }
 
-    public void PauseGame()
+    private void PauseGame()
     {
         _isPaused = !_isPaused;
         if(_isPaused)
