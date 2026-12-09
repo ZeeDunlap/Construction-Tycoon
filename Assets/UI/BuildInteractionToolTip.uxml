@@ -1,0 +1,5 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
+    <ui:VisualElement style="flex-grow: 1; width: 250px; height: 30px; max-height: 25px; top: 507px; left: 1009px;">
+        <UI.UI_Elements.IconLabel value="Press %key_e% to Build" style="flex-direction: row; -unity-font-style: bold; color: rgb(255, 255, 255); font-size: 18px; height: 30px; align-items: stretch;"/>
+    </ui:VisualElement>
+</ui:UXML>
