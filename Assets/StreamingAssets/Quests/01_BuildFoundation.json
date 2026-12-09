@@ -2,5 +2,5 @@
   "id": "01_BuildFoundation",
   "questTitle": "Build a Foundation",
   "questDescription": "Construct the foundation for your new warehouse",
-  "nextQuest": "02_ViewComputer"
+  "nextQuest": "02_ViewBountyBoard"
 }

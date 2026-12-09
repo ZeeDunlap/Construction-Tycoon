@@ -1,0 +1,6 @@
+﻿{
+  "id": "03_SelectAJob",
+  "questTitle": "Select a Job",
+  "questDescription": "Pick a job from the Bounty Board!",
+  "nextQuest": "04_CompletedJob"
+}

@@ -71,6 +71,11 @@ namespace Management
             return _completedQuests.Contains(_quests.GetQuest(questId));
         }
 
+        public bool IsActiveQuest(string questId)
+        {
+            return _activeQuests.Contains(_quests.GetQuest(questId));
+        }
+
         public void FinishQuest(string questId)
         {
             QuestData quest = _quests.GetQuest(questId);

@@ -10,7 +10,7 @@ public class FoundationFiller : MonoBehaviour
     private QuestManager _questManager;
     private InteractionHandler _interactionHandler;
     
-    public GameObject InteractionHint;
+    [SerializeField] GameObject InteractionHint;
 
 
     private void Awake()
@@ -24,6 +24,7 @@ public class FoundationFiller : MonoBehaviour
 
     public void ShowTooltip()
     {
+        Debug.Log("Showing Tooltip for Foundation");
         InteractionHint.SetActive(true);
     }
 

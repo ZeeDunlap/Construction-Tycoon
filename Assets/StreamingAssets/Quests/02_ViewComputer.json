@@ -1,6 +1,0 @@
-﻿{
-  "id": "02_ViewComputer",
-  "questTitle": "Access your Computer",
-  "questDescription": "Go to your computer",
-  "nextQuest": "03_SelectAJob"
-}

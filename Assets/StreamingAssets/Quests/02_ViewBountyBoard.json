@@ -1,0 +1,6 @@
+﻿{
+  "id": "02_ViewBountyBoard",
+  "questTitle": "View the Bounty Board!",
+  "questDescription": "View the Bounty Board next to the garage.",
+  "nextQuest": "03_SelectAJob"
+}
