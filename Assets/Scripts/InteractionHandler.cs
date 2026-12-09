@@ -12,7 +12,7 @@ public class InteractionHandler : MonoBehaviour
     public bool RequirePlayerInput = false;
 
     private InputAction _interactionAction;
-    private BoxCollider _collider;
+    private Collider _collider;
     private Camera _camera;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     private RaycastHit _raycastHit;
@@ -34,15 +34,17 @@ public class InteractionHandler : MonoBehaviour
         Ray ray = _camera.ViewportPointToRay(new Vector3(0.5f, 0.5f, 0f));
         if(Physics.Raycast(ray,out _raycastHit, 5.0f))
         {
-            if (!disableHoverTrigger)
-            {
-                hoverTriggered = true;
-                OnHoverEnter.Invoke();
-            }
-            Debug.DrawLine(ray.origin, _raycastHit.point, Color.green, 5f);
             // Debug.Log("GameObject is: " + hit.collider.tag);
             if (_raycastHit.collider.Equals(_collider))
             {
+                if (!disableHoverTrigger)
+                {
+                    hoverTriggered = true;
+                
+                    OnHoverEnter.Invoke();
+                }
+                Debug.DrawLine(ray.origin, _raycastHit.point, Color.green, 5f);
+                // Debug.Log("Raycast Hit: " +  _raycastHit.collider.name + " within Interaction Handler for gameobject: " + gameObject.name);
                 if (_interactionAction.WasPressedThisFrame() || !RequirePlayerInput)
                 {
                     OnHit.Invoke();   
