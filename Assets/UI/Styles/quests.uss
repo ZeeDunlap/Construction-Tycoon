@@ -9,6 +9,7 @@
 .quest-description {
     -unity-text-align: upper-left;
     font-size: 18px;
+    color: rgb(255, 255, 255);
 }
 
 .quest-progress {
