@@ -301,38 +301,38 @@ public class WireGameManager : MonoBehaviour
 
         // check which direction the wire should face
         // and offset it so that it goes from the center of one cell to the center of the next cell
-        if (Mathf.Abs(wire.transform.position.x - wireController.GetLastWire().transform.position.x) >= spacing)
+        if (Mathf.Abs(wire.transform.position.x - wireController.GetLastWire().transform.position.x) >= spacing * 0.95f)
         {
             if (wire.transform.position.x < wireController.GetLastWire().transform.position.x)
             {
-                wire.transform.localPosition += new Vector3(spacing * 1.6f, 0, 0);
+                wire.transform.localPosition += new Vector3(0.512f, 0, 0);
             }
             else if (wire.transform.position.x > wireController.GetLastWire().transform.position.x)
             {
-                wire.transform.localPosition += new Vector3(-spacing * 1.6f, 0, 0);
+                wire.transform.localPosition += new Vector3(-0.512f, 0, 0);
             }
         }
         else if (wire.transform.position.y == wireController.GetLastWire().transform.position.y)
         {
             if (wire.transform.position.x < wireController.GetLastWire().transform.position.x)
             {
-                wire.transform.localPosition += new Vector3(spacing * 1.6f, 0, 0);
+                wire.transform.localPosition += new Vector3(0.512f, 0, 0);
             }
             else if (wire.transform.position.x > wireController.GetLastWire().transform.position.x)
             {
-                wire.transform.localPosition += new Vector3(-spacing * 1.6f, 0, 0);
+                wire.transform.localPosition += new Vector3(-0.512f, 0, 0);
             }
         }
         else
         {
             if (wire.transform.position.y < wireController.GetLastWire().transform.position.y)
             {
-                wire.transform.localPosition += new Vector3(0, spacing * 1.6f, 0);
+                wire.transform.localPosition += new Vector3(0, 0.512f, 0);
                 wire.transform.Rotate(new Vector3(0, 0, 90));
             }
             else if (wire.transform.position.y > wireController.GetLastWire().transform.position.y)
             {
-                wire.transform.localPosition += new Vector3(0, -spacing * 1.6f, 0);
+                wire.transform.localPosition += new Vector3(0, -0.512f, 0);
                 wire.transform.Rotate(new Vector3(0, 0, 90));
             }
         }

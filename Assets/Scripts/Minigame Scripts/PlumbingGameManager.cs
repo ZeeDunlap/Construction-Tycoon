@@ -12,26 +12,23 @@ public class PlumbingGameManager : MonoBehaviour
     private GameObject startPipe;
     private GameObject endPipe;
     private float cellSize;
+    private float spacing;
 
     public Camera camera;
     private BoxCollider box;
     public GameObject completeButton;
     public List<GameObject> pipes;
     public bool test;
-    public int offset = 5;
-    public float spacing = 2f;
+    public int offset = 0;
+    
 
 
     private void OnEnable()
     {
         box = GetComponent<BoxCollider>();
-        float availableWidth = box.size.x;
-        float availableHeight = box.size.y;
-        cellSize = Mathf.Min(
-            availableWidth / boardSize,
-            availableHeight / boardSize
-        );
-        cellSize = 0.13f;
+        float boxSize = Mathf.Min(box.size.x, box.size.y);
+         spacing = boxSize / boardSize;
+        cellSize = spacing / 2.0f;
         startGame();
     }
 
@@ -173,7 +170,7 @@ public class PlumbingGameManager : MonoBehaviour
         // put the start at a random location on the right
         int randRow = Random.Range(0, boardSize);
         startPipe = Instantiate(pipes[pipes.Count - 1],
-            new Vector3((boardSize)/2f * spacing, (randRow - boardSize / 2f) * spacing, offset) + transform.position,
+            new Vector3((boardSize + 2)/2 * spacing, (randRow - boardSize / 2) * spacing, offset) + transform.position,
             Quaternion.Euler(0, 0, -90), GetComponent<Transform>());
         PipeController startPipeController = startPipe.GetComponent<PipeController>();
         startPipeController.setTest(test);
@@ -185,7 +182,7 @@ public class PlumbingGameManager : MonoBehaviour
         // put the end at a random location on the left
         randRow = Random.Range(0, boardSize);
         endPipe = Instantiate(pipes[pipes.Count - 1],
-            new Vector3(((-boardSize - 2)) / 2f * spacing, (randRow - boardSize / 2f) * spacing, offset) + transform.position,
+            new Vector3(((-boardSize - 2)) / 2 * spacing, (randRow - boardSize / 2) * spacing, offset) + transform.position,
             Quaternion.Euler(0, 0, 90), GetComponent<Transform>());
         PipeController endPipeController = endPipe.GetComponent<PipeController>();
         endPipeController.setTest(test);
@@ -200,7 +197,7 @@ public class PlumbingGameManager : MonoBehaviour
         {
             for (int column = 0; column < boardSize; column++)
             {
-                Vector3 coordinates = new Vector3((column - boardSize / 2f) * spacing, (row - boardSize / 2f) * spacing, offset);
+                Vector3 coordinates = new Vector3((column - boardSize / 2) * spacing, (row - boardSize / 2) * spacing, offset);
                 pipe = Instantiate(pipes[Random.Range(0, pipes.Count - 1)],
                     coordinates + transform.position,
                     Quaternion.identity, GetComponent<Transform>());
