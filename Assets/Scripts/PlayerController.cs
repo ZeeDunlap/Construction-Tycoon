@@ -8,7 +8,7 @@ public class PlayerController : MonoBehaviour
     
     public int speed = 130;
     public GameObject interactionTip;
-    public float mouseSensitivity = PlayerPrefs.GetFloat("MouseSensitivity");
+    public float mouseSensitivity;
     private float _horizontalInput, _verticalInput;
 
     private Vector3 _rotation;
@@ -32,6 +32,7 @@ public class PlayerController : MonoBehaviour
         _animator = gameObject.GetComponentInChildren<Animator>();
         _input = gameObject.GetComponent<PlayerInput>();
         _input.camera.enabled = true;
+        mouseSensitivity = PlayerPrefs.GetFloat("MouseSensitivity");
     }
 
     // Update is called once per frame

@@ -14,10 +14,12 @@ namespace Utils
         {
             if (icons.ContainsKey(iconId))
             {
+                Debug.Log("Icon is: "  + icons[iconId]);
                 return icons[iconId];
             }
             else
             {
+                Debug.Log("Icon not found: " + iconId);
                 return new Texture2D(32, 32);
             }
         }
