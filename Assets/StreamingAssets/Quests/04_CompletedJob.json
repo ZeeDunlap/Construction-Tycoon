@@ -1,0 +1,6 @@
+﻿{
+  "id": "04_CompletedJob",
+  "questTitle": "Complete Job",
+  "questDescription": "Go to the truck and complete the job!",
+  "nextQuest": "05_Fallback"
+}

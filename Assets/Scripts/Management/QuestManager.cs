@@ -57,6 +57,11 @@ namespace Management
 
         private void DisplayQuest(QuestData quest)
         {
+            if (quest == null)
+            {
+                hasActiveQuest = false;
+                return;
+            }
             Debug.Log(quest.GetQuestDescription());
             hasActiveQuest = true;
             activeQuestName = quest.GetQuestTitle();
@@ -84,7 +89,7 @@ namespace Management
             Debug.Log("Next Quest: " + quest.nextQuest);
             QuestData nextQuest = _quests.GetQuest(quest.nextQuest);
             DisplayQuest(nextQuest);
-            _activeQuests.Add(nextQuest);
+            if(nextQuest != null) _activeQuests.Add(nextQuest);
         }
     }
 }

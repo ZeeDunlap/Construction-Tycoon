@@ -87,6 +87,10 @@ public class JobPostInteraction : MonoBehaviour
     {
         if (_accepted)
         {
+            if (!_gameManager.GetQuestManager().HasFinishedQuest("04_CompletedJob"))
+            {
+                _gameManager.GetQuestManager().FinishQuest("04_CompletedJob");
+            }
             hudController.AddMoney(payment);
             hudController.AddXP(payment / 10);
             // The amount of money received for the next job is increased depending on the player's level
