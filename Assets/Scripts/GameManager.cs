@@ -1,7 +1,5 @@
 
 using Management;
-using TMPro;
-using Unity.Mathematics;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using Cursor = UnityEngine.Cursor;
@@ -118,7 +116,7 @@ public class GameManager : MonoBehaviour
     private void PauseGame()
     {
         _isPaused = !_isPaused;
-        if(_isPaused)
+        if(_isPaused || _inGame)
         {
             DisablePlayerControl();
         }
@@ -127,7 +125,7 @@ public class GameManager : MonoBehaviour
             EnablePlayerControl();
         }
         pauseMenu.SetActive(_isPaused);
-        Cursor.lockState = _isPaused ? CursorLockMode.None : CursorLockMode.Locked;
+        Cursor.lockState = _isPaused || _inGame ? CursorLockMode.None : CursorLockMode.Locked;
     }
 
     public QuestManager GetQuestManager()
