@@ -8,7 +8,7 @@ public class PlayerController : MonoBehaviour
     
     public int speed = 130;
     public GameObject interactionTip;
-    public float mouseSensitivity = 0.55f;
+    public float mouseSensitivity = PlayerPrefs.GetFloat("MouseSensitivity");
     private float _horizontalInput, _verticalInput;
 
     private Vector3 _rotation;
