@@ -1,24 +1,43 @@
 <ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
-    <Style src="project://database/Assets/UI/Styles/SettingsMenu.uss"/>
+    <Style src="project://database/Assets/UI/Styles/SettingsMenu.uss?fileID=7433441132597879392&amp;guid=6ee823ebcbc0719428ad2b7e7b500e0f&amp;type=3#SettingsMenu"/>
     <ui:VisualElement name="SettingsRoot" class="settings-root" style="flex-grow: 1;">
         <ui:VisualElement name="SettingsContainer" class="settings-container" style="flex-grow: 0; height: 800px; flex-shrink: 0;">
             <ui:Label text="SETTINGS&#10;" name="SettingsTitle" class="settings-title"/>
             <ui:Label text="AUDIO" name="AudioSectionTitle" class="section-title"/>
             <ui:VisualElement name="MasterVolumeRow" class="setting-row" style="flex-grow: 1;">
                 <ui:Label text="Master Volume" name="MasterVolumeLabel" class="setting-label"/>
-                <ui:Slider label="" value="0.8" high-value="1" name="MasterVolumeSlider"/>
+                <ui:Slider label="" value="0.8" high-value="1" name="MasterVolumeSlider">
+                    <Bindings>
+                        <ui:DataBinding property="value" data-source-type="DefaultNamespace.SettingsManager, Assembly-CSharp" data-source-path="masterVolume" binding-mode="ToSource"/>
+                    </Bindings>
+                </ui:Slider>
             </ui:VisualElement>
             <ui:VisualElement name="MusicVolumeRow" class="setting-row" style="flex-grow: 1;">
                 <ui:Label text="Music Volume" name="MusicVolumeLabel" class="setting-label"/>
-                <ui:Slider label="" value="0.6" high-value="1" name="MusicVolumeSlider"/>
+                <ui:Slider label="" value="0.6" high-value="1" name="MusicVolumeSlider">
+                    <Bindings>
+                        <ui:DataBinding property="value" data-source-type="DefaultNamespace.SettingsManager, Assembly-CSharp" data-source-path="musicVolume" binding-mode="ToSource"/>
+                    </Bindings>
+                </ui:Slider>
             </ui:VisualElement>
             <ui:Label text="GAMEPLAY" name="GameplaySectionTitle" class="section-title"/>
             <ui:VisualElement name="SensitivityRow" class="setting-row" style="flex-grow: 1;">
                 <ui:Label text="Mouse Sensitivity" name="SensitivityLabel" class="setting-label"/>
-                <ui:Slider label="" value="0.55" high-value="2" name="SensitivitySlider" low-value="0.1"/>
+                <ui:Slider label="" value="0.55" high-value="2" name="SensitivitySlider" low-value="0.1">
+                    <Bindings>
+                        <ui:DataBinding property="value" data-source-type="DefaultNamespace.SettingsManager, Assembly-CSharp" data-source-path="mouseSensitivity" binding-mode="ToSource"/>
+                    </Bindings>
+                </ui:Slider>
             </ui:VisualElement>
             <ui:Label text="DISPLAY" name="DisplaySectionTitle" class="section-title"/>
-            <ui:Toggle label="Fullscreen" name="FullscreenToggle"/>
+            <ui:Toggle label="Fullscreen" name="FullscreenToggle">
+                <Bindings>
+                    <ui:DataBinding property="value" data-source-type="DefaultNamespace.SettingsManager, Assembly-CSharp" data-source-path="fullscreen" binding-mode="ToSource"/>
+                </Bindings>
+            </ui:Toggle>
+            <ui:GroupBox style="align-self: flex-end;">
+                <ui:Button text="Close" emoji-fallback-support="true" name="CloseButton" style="width: 190px; flex-direction: row; align-content: auto; justify-content: flex-start; border-top-left-radius: 10px; border-top-right-radius: 10px; border-bottom-right-radius: 10px; border-bottom-left-radius: 10px; -unity-font-style: bold;"/>
+            </ui:GroupBox>
         </ui:VisualElement>
     </ui:VisualElement>
 </ui:UXML>

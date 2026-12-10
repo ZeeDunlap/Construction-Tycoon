@@ -1055,6 +1055,10 @@ MonoBehaviour:
       m_Calls: []
     m_ActionId: cea19335-413c-46c9-84f1-f4929c2d0af9
     m_ActionName: 'Player/Pause[/XInputControllerWindows/start,/Keyboard/escape]'
+  - m_PersistentCalls:
+      m_Calls: []
+    m_ActionId: 3dfbecbb-2197-4805-b652-e96257082dba
+    m_ActionName: 'Player/Open Phone[/Keyboard/upArrow]'
   m_NeverAutoSwitchControlSchemes: 0
   m_DefaultControlScheme: 
   m_DefaultActionMap: Player
@@ -14060,6 +14064,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1844756119}
   - component: {fileID: 1844756120}
+  - component: {fileID: 1844756121}
   m_Layer: 0
   m_Name: GameManager
   m_TagString: Untagged
@@ -14098,6 +14103,19 @@ MonoBehaviour:
   settingsMenu: {fileID: 1976492732}
   pauseMenu: {fileID: 623158}
   phoneMenu: {fileID: 1356563738}
+--- !u!114 &1844756121
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1844756118}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c5caff7bc285446ca6967d415ce31863, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DefaultNamespace.SettingsManager
+  ambienceManager: {fileID: 1478800997}
 --- !u!1001 &1851157098
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -15115,6 +15133,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1976492733}
   - component: {fileID: 1976492734}
+  - component: {fileID: 1976492735}
   m_Layer: 0
   m_Name: SettingsMenu
   m_TagString: Untagged
@@ -15195,6 +15214,18 @@ PanelRenderer:
   m_PivotReferenceSize: 0
   m_Pivot: 0
   m_Position: 0
+--- !u!114 &1976492735
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1976492732}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f6999d7c9d8705447a4b32bb42284a92, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
 --- !u!1 &1979069970
 GameObject:
   m_ObjectHideFlags: 0
