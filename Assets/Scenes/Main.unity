@@ -1332,11 +1332,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 81b3ee94de083f44ea88a2c754c4f6d6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameInteraction
-  interactionTip: {fileID: 0}
+  interactionTip: {fileID: 1481735490}
   gameCamera: {fileID: 828774366}
   input: {fileID: 81615036}
-  jobPost: {fileID: 0}
-  completeButton: {fileID: 0}
+  jobPost: {fileID: 132291679}
+  completeButton: {fileID: 337580441}
 --- !u!114 &116999710
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1513,12 +1513,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9ce9525ba6338624d8a0f88922c9b680, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::JobPostInteraction
-  hudController: {fileID: 0}
-  interactionTip: {fileID: 0}
-  canvas: {fileID: 0}
-  paymentText: {fileID: 0}
-  descriptionText: {fileID: 0}
-  jobType: 
+  hudController: {fileID: 42011476}
+  interactionTip: {fileID: 1481735490}
+  canvas: {fileID: 712301382}
+  paymentText: {fileID: 529770778}
+  descriptionText: {fileID: 1267301116}
+  jobType: Wire
 --- !u!114 &132291680
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2457,11 +2457,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 81b3ee94de083f44ea88a2c754c4f6d6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  interactionTip: {fileID: 0}
+  interactionTip: {fileID: 1481735490}
   gameCamera: {fileID: 1288165462}
   input: {fileID: 81615036}
-  jobPost: {fileID: 0}
-  completeButton: {fileID: 0}
+  jobPost: {fileID: 359532397}
+  completeButton: {fileID: 231478627}
 --- !u!1001 &251966365
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3739,12 +3739,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9ce9525ba6338624d8a0f88922c9b680, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::JobPostInteraction
-  hudController: {fileID: 0}
-  interactionTip: {fileID: 0}
-  canvas: {fileID: 0}
-  paymentText: {fileID: 0}
-  descriptionText: {fileID: 0}
-  jobType: 
+  hudController: {fileID: 42011476}
+  interactionTip: {fileID: 1481735490}
+  canvas: {fileID: 182023337}
+  paymentText: {fileID: 1158610013}
+  descriptionText: {fileID: 1506994097}
+  jobType: Pipe
 --- !u!114 &359532398
 MonoBehaviour:
   m_ObjectHideFlags: 0
