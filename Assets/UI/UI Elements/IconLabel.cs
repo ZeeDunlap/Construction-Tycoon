@@ -1,5 +1,4 @@
 using Unity.Properties;
-using UnityEditor;
 using UnityEngine;
 using UnityEngine.UIElements;
 using Utils;
@@ -10,7 +9,7 @@ namespace UI.UI_Elements
     public partial class IconLabel : VisualElement, INotifyValueChanged<string>
     {
         private string _labelText = "";
-        private readonly IconDatabase _icons = Resources.Load<IconDatabase>("Assets/Icons.asset");
+        private static readonly IconDatabase _icons = Resources.Load<IconDatabase>("Icons");
         
         [UxmlAttribute, CreateProperty]
         public string value

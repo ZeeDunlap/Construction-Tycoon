@@ -27,6 +27,7 @@ public class PlayerController : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        mouseSensitivity = PlayerPrefs.GetFloat("MouseSensitivity");
         _gameManager = GameObject.Find("GameManager").GetComponent<GameManager>();
         _controller = gameObject.GetComponent<CharacterController>();
         _animator = gameObject.GetComponentInChildren<Animator>();
