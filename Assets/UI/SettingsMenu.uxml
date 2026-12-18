@@ -1,8 +1,8 @@
 <ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
     <Style src="project://database/Assets/UI/Styles/SettingsMenu.uss?fileID=7433441132597879392&amp;guid=6ee823ebcbc0719428ad2b7e7b500e0f&amp;type=3#SettingsMenu"/>
-    <ui:VisualElement name="SettingsRoot" class="settings-root" style="flex-grow: 1;">
-        <ui:VisualElement name="SettingsContainer" class="settings-container" style="flex-grow: 0; height: 800px; flex-shrink: 0;">
-            <ui:Label text="SETTINGS&#10;" name="SettingsTitle" class="settings-title"/>
+    <ui:VisualElement name="SettingsRoot" class="settings-root" style="flex-grow: 1; aspect-ratio: auto; width: 100%; height: auto;">
+        <ui:VisualElement name="SettingsContainer" class="settings-container" style="flex-grow: 0; height: auto; flex-shrink: 0; aspect-ratio: auto; width: 70%; left: auto; right: auto;">
+            <ui:Label text="SETTINGS&#10;" name="SettingsTitle" class="settings-title" style="height: 23px; -unity-text-align: upper-center;"/>
             <ui:Label text="AUDIO" name="AudioSectionTitle" class="section-title"/>
             <ui:VisualElement name="MasterVolumeRow" class="setting-row" style="flex-grow: 1;">
                 <ui:Label text="Master Volume" name="MasterVolumeLabel" class="setting-label"/>
