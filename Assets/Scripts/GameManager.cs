@@ -10,8 +10,8 @@ public class GameManager : MonoBehaviour
     public GameObject settingsMenu;
     public GameObject pauseMenu;
     public Canvas phoneMenu;
-    
-    private QuestManager _questManager = new();
+
+    private QuestManager _questManager;
     private PlayerData _playerData;
     
     private GameObject _Hud;
@@ -27,6 +27,7 @@ public class GameManager : MonoBehaviour
     
     public void Awake()
     {
+        _questManager = new();
         _Hud = GameObject.Find("HUD");
         _Hud.SetActive(false);
         
