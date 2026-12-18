@@ -13,7 +13,7 @@ public class WireGameManager : MonoBehaviour
 
     private bool gameOver = false;
     private int pathsCompleted = 0;
-    private int offset = 0;
+    private float offset = 0.20f;
     private float spacing;
     private static int boardSize = 5;
     private static int numberOfObstacles = (int)(boardSize / 1.5 + .5);
@@ -32,16 +32,15 @@ public class WireGameManager : MonoBehaviour
 
     private void Start()
     {
-        //_camera = GameObject.FindWithTag("MinigameCamera").GetComponent<Camera>();
         if (!test)
         {
             _gameManager = GameObject.Find("GameManager").GetComponent<GameManager>();
         }
         box = GetComponent<BoxCollider>();
 
-        float boxSize = Mathf.Min(box.size.x, box.size.y);
+        float boxSize = Mathf.Min(box.size.x, box.size.y)/4;
         spacing = boxSize / boardSize;
-        cellSize = spacing / 2.0f;
+        cellSize = spacing * 1.9f;
 
         // fill the wireCoordinates array with the coordinates that are to the left and right sides of the board
         int index = 0;
@@ -127,7 +126,8 @@ public class WireGameManager : MonoBehaviour
                     }
                 }
                 // if the space is a screw, check if the wire matches the screw
-                else if (hit.transform.name == "Screw(Clone)" && hit.transform.GetComponent<ScrewController>().MatchesWire(activeWireController))
+                else if (hit.transform.name == "Screw(Clone)" && 
+                    hit.transform.GetComponent<ScrewController>().MatchesWire(activeWireController))
                 {
                     ScrewController screw = hit.transform.GetComponent<ScrewController>();
 
@@ -205,7 +205,8 @@ public class WireGameManager : MonoBehaviour
         index = 0;
         foreach (string color in wireColors)
         {
-            WireController wire1 = Instantiate(wire, wireCoordinates[index], wire.transform.rotation, GetComponent<Transform>()).GetComponent<WireController>();
+            WireController wire1 = Instantiate(wire, wireCoordinates[index], wire.transform.rotation, 
+                GetComponent<Transform>()).GetComponent<WireController>();
             wire1.SetColor(color);
             wire1.transform.localScale = new Vector3(cellSize, cellSize, cellSize);
             wires[index++] = wire1;
@@ -276,10 +277,12 @@ public class WireGameManager : MonoBehaviour
         {
             for (int col = 0; col < boardSize; col++)
             {
-                GameObject temp = Instantiate(emptySpace, new Vector3((col - boardSize / 2) * spacing, (row - boardSize / 2) * spacing, offset) + transform.position, new Quaternion(0, 0, 0, 0), GetComponent<Transform>());
-                temp.transform.localScale = new Vector3(cellSize, cellSize, cellSize);
+                GameObject temp = Instantiate(emptySpace, new Vector3((col - boardSize / 2) * spacing, 
+                    (row - boardSize / 2) * spacing, offset) + transform.position, 
+                    new Quaternion(0, 0, 0, 0), GetComponent<Transform>());
+                temp.transform.localScale = Vector3.one;
                 board[row, col] = temp;
-                board[row, col].AddComponent<BoxCollider>().transform.localScale = new Vector3(spacing, spacing, spacing / 4);
+                board[row, col].AddComponent<BoxCollider>().transform.localScale = new Vector3(1, 1, 0.5f);
             }
         }
         Destroy(emptySpace);
@@ -293,8 +296,9 @@ public class WireGameManager : MonoBehaviour
 
     private void PlaceWire(GameObject cell, GameObject activeWire)
     {
+        float offset = 0.95f * cellSize;
         GameObject wire = Instantiate(activeWire, cell.transform);
-        wire.transform.localScale = new Vector3(.5f, .5f, 2f);
+        wire.transform.localScale = new Vector3(cellSize, cellSize, cellSize * 2);
         wire.transform.localPosition = Vector3.zero;
 
         WireController wireController = activeWire.GetComponent<WireController>();
@@ -305,34 +309,34 @@ public class WireGameManager : MonoBehaviour
         {
             if (wire.transform.position.x < wireController.GetLastWire().transform.position.x)
             {
-                wire.transform.localPosition += new Vector3(0.512f, 0, 0);
+                wire.transform.localPosition += new Vector3(offset, 0, 0);
             }
             else if (wire.transform.position.x > wireController.GetLastWire().transform.position.x)
             {
-                wire.transform.localPosition += new Vector3(-0.512f, 0, 0);
+                wire.transform.localPosition += new Vector3(-offset, 0, 0);
             }
         }
         else if (wire.transform.position.y == wireController.GetLastWire().transform.position.y)
         {
             if (wire.transform.position.x < wireController.GetLastWire().transform.position.x)
             {
-                wire.transform.localPosition += new Vector3(0.512f, 0, 0);
+                wire.transform.localPosition += new Vector3(offset, 0, 0);
             }
             else if (wire.transform.position.x > wireController.GetLastWire().transform.position.x)
             {
-                wire.transform.localPosition += new Vector3(-0.512f, 0, 0);
+                wire.transform.localPosition += new Vector3(-offset, 0, 0);
             }
         }
         else
         {
             if (wire.transform.position.y < wireController.GetLastWire().transform.position.y)
             {
-                wire.transform.localPosition += new Vector3(0, 0.512f, 0);
+                wire.transform.localPosition += new Vector3(0, offset, 0);
                 wire.transform.Rotate(new Vector3(0, 0, 90));
             }
             else if (wire.transform.position.y > wireController.GetLastWire().transform.position.y)
             {
-                wire.transform.localPosition += new Vector3(0, -0.512f, 0);
+                wire.transform.localPosition += new Vector3(0, -offset, 0);
                 wire.transform.Rotate(new Vector3(0, 0, 90));
             }
         }

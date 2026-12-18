@@ -30,54 +30,42 @@ public class ScrewController : MonoBehaviour
     {
         if (canBeToggled)
         {
-            //Rotate();
-            //partner.Rotate();
-            StartCoroutine("MoveOverTime");
-            partner.StartCoroutine("MoveOverTime");
+            Rotate();
+            partner.Rotate();
         }
     }
 
     // raise/lower and rotate this screw
     public void Rotate()
     {
-        if (up)
-        {
-            transform.Rotate(new Vector3(0, 0, -90));
-            transform.Translate(new Vector3(0, 0, 0.5f));
-            up = false;
-        }
-        else
-        {
-            transform.Rotate(new Vector3(0, 0, 90));
-            transform.Translate(new Vector3(0, 0, -0.5f));
-            up = true;
-        }
+        StartCoroutine("MoveOverTime");
     }
 
     IEnumerator MoveOverTime()
     {
-        Vector3 distance;
+        Vector3 movement;
         Vector3 rotation;
         Vector3 startPosition = transform.position;
         float elapsedTime = 0f;
         float duration = 0.5f;
+        float distance = 0.25f;
 
         if (up)
         {
-            distance = new Vector3(0, 0, 0.5f);
+            movement = new Vector3(0, 0, distance);
             rotation = new Vector3(0, 0, -270);
             up = false;
         }
         else
         {
-            distance = new Vector3(0, 0, -0.5f);
+            movement = new Vector3(0, 0, -distance);
             rotation = new Vector3(0, 0, 270);
             up = true;
         }
 
         while (elapsedTime < duration)
         {
-            transform.transform.Translate(distance * Time.deltaTime * (1/duration));
+            transform.transform.Translate(movement * Time.deltaTime * (1/duration));
             transform.transform.Rotate(rotation * Time.deltaTime * (1/duration));
 
             elapsedTime += Time.deltaTime;
@@ -85,7 +73,7 @@ public class ScrewController : MonoBehaviour
         }
 
         // Snap precisely to the target at the end to correct minor rounding errors
-        transform.position = startPosition + distance;
+        transform.position = startPosition + movement;
     }
 
     public int[] GetCoordinates()
