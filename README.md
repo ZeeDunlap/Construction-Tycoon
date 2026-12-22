@@ -2,6 +2,10 @@ A tycoon game developed in Unity were the player must successfully start a const
 
 Developed by Zee Dunlap, Andrew Foster, Colin Kinzel, and Van Thaun Tran 
 
+>**Note:** Below describes the original goal for the game, but this project is not finished. 
+>Currently you are able to complete two types of job mini games, earn money and experience, 
+>and there is a quest system which acts as a tutorial.
+
 Construction Tycoon is a game about successfully building a construction company from the ground up. 
 Starting out, the player will have little money, basic tools, and will only be able to accept small jobs. 
 Completing jobs will grant the player money which can be used to buy better equipment or hire employees. 
